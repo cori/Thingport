@@ -26,6 +26,7 @@ import fab365Categories from "./fab365/categories.json";
 import threedexportCategories from "./threedexport/categories.json";
 import qidimakerCategories from "./qidimaker/categories.json";
 import voxelshareCategories from "./voxelshare/categories.json";
+import forgejoCategories from "./forgejo/categories.json";
 import { meshyImport, meshyTrending, meshyLists, meshyDetails } from "./meshy";
 import { meshyConnection } from "./meshy/connection";
 import { meshySync } from "./meshy/sync";
@@ -49,6 +50,7 @@ import { qidimakerBrowse } from "./qidimaker/browse";
 import { qidimakerProfileFacts } from "./qidimaker/profileFacts";
 import { readQidimakerLicense } from "./qidimaker/license";
 import { voxelshareImport, voxelshareTrending, voxelshareLists, voxelshareDetails } from "./voxelshare";
+import { forgejoImport, forgejoDetails } from "./forgejo";
 import { voxelshareChinaConnection, voxelshareConnection } from "./voxelshare/connection";
 import { voxelshareSync } from "./voxelshare/sync";
 import { voxelshareBrowse } from "./voxelshare/browse";
@@ -696,6 +698,14 @@ export const PROVIDERS = {
     // From the model's details alone, without its print profiles' list.
     license: readVoxelshareLicense,
     profileFacts: voxelshareProfileFacts,
+  },
+  forgejo: {
+    starterCategories: forgejoCategories,
+    connection: {},
+    // Public repos read with no credentials, so it turns no sign-in down; a stop is the host's pace.
+    authStopText: `the ${name("forgejo")} host turned the request down — wait a while, then retry`,
+    sourcedImport: forgejoImport,
+    details: forgejoDetails,
   },
 } satisfies { [K in ProviderId]: Entry<K> } as { readonly [K in ProviderId]: ProviderBackend };
 

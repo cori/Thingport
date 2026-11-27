@@ -91,6 +91,7 @@ export const CONTENT_MODULES: { readonly [K in ProviderId]: ContentModule } = {
   },
   printables: {},
   thingiverse: {},
+  forgejo: {},
   myminifactory: {
     // A bought object imports from the user's library; one they haven't has a cart button where its download is.
     async blockReason() {

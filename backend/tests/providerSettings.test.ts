@@ -51,6 +51,7 @@ afterAll(async () => {
     "threedexport",
     "qidimaker",
     "voxelshare",
+    "forgejo",
   ] as const)
     await setProviderEnabled(provider, true);
 });
@@ -83,6 +84,7 @@ describe("turning providers off", () => {
       threedexport: true,
       qidimaker: true,
       voxelshare: true,
+      forgejo: true,
     });
 
     expect(
@@ -118,6 +120,7 @@ describe("turning providers off", () => {
       threedexport: true,
       qidimaker: true,
       voxelshare: true,
+      forgejo: true,
     });
   });
 

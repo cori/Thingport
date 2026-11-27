@@ -630,6 +630,7 @@ describe("a sync's model links", () => {
       threedexport: "667112",
       qidimaker: "2077275848848752642",
       voxelshare: "8242660",
+      forgejo: "codeberg.org/cori/openscad-designs",
     };
     const readBack = Object.fromEntries(
       PROVIDER_IDS.map((provider) => [provider, modelIdFromUrl(provider, modelUrlFor(provider, ids[provider]))]),

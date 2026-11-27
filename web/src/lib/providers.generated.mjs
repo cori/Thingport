@@ -200,6 +200,15 @@ export const PROVIDER_DOCS = [
     description:
       "Import models from VoxelShare and its China site with their print profiles for Flashforge printers, anyone's public collections, and your own collections and likes with your sign-in.",
   },
+  {
+    slug: "providers/forgejo",
+    source: "docs/providers/forgejo.md",
+    group: "Providers",
+    title: "Forgejo",
+    nav: "Forgejo",
+    description:
+      "Import models straight from a Forgejo repository — a whole repo, a directory in it, or one file. Self-hosted instances work too: an admin lists them in THINGPORT_FORGEJO_HOSTS.",
+  },
 ];
 
 /** What each provider's page shows besides its Markdown and the comparison table, from its manifest and docs.ts: a
@@ -742,6 +751,28 @@ export const PROVIDER_PAGES = [
       categories: true,
     },
   },
+  {
+    docsSlug: "forgejo",
+    accent: "#FB923C",
+    highlight: {
+      title: "Your own forge counts as a provider",
+      text: "Thingport knows Codeberg out of the box; point THINGPORT_FORGEJO_HOSTS at your self-hosted Forgejo (comma-separated hosts) and its repos import by link like any other site.",
+    },
+    facts: {
+      signIn: "none",
+      grab: "none",
+      grabSite: "optional",
+      flaresolverr: "none",
+      collections: false,
+      likes: false,
+      sync: false,
+      profiles: false,
+      slicers: [],
+      adaptedCopies: false,
+      trending: null,
+      categories: false,
+    },
+  },
 ];
 
 /** The comparison table of docs/PROVIDER_SETUP.md, for the foot of each provider's page: the columns' headings, a row
@@ -1048,6 +1079,19 @@ export const PROVIDER_COMPARISON = {
         { yes: true },
         { yes: true },
         { yes: true },
+      ],
+    },
+    {
+      docsSlug: "forgejo",
+      name: "Forgejo",
+      cells: [
+        { text: "None (public repos)" },
+        { need: "none" },
+        { need: "none" },
+        { yes: false },
+        { yes: false },
+        { yes: false },
+        { yes: false },
       ],
     },
   ],
