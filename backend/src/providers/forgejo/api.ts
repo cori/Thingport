@@ -9,7 +9,7 @@
 import { IMPORT_BROWSER_USER_AGENT, IMPORT_TIMEOUT_SECONDS } from "../../config";
 import { emptyImportedPageMetadata, type ImportedPageMetadata } from "../../services/importResolvers";
 import type { ResolvedModel } from "../types";
-import { isForgejoHost, parseForgejoExternalId, type ForgejoExternalId } from "./urls.generated";
+import { forgejoRefIsSha, isForgejoHost, parseForgejoExternalId, type ForgejoExternalId } from "./urls.generated";
 
 const API_TIMEOUT_MS = IMPORT_TIMEOUT_SECONDS * 1000;
 // A repo walked deeper or wider than this is a source tree, not a model's page; stop before paying for one.
@@ -71,7 +71,7 @@ function encodePath(path: string): string {
 function rawUrl(id: ForgejoExternalId, ref: string, path: string): string {
   return (
     `https://${id.host}/${encodeURIComponent(id.owner)}/${encodeURIComponent(id.repo)}` +
-    `/raw/branch/${encodeURIComponent(ref)}/${encodePath(path)}`
+    `/raw/${forgejoRefIsSha(ref) ? "commit" : "branch"}/${encodeURIComponent(ref)}/${encodePath(path)}`
   );
 }
 

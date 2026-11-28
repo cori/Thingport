@@ -76,8 +76,13 @@ export function parseForgejoExternalId(externalId: string): ForgejoExternalId | 
 
 /** A repo link: /owner/repo (an optional trailing .git or /). */
 const REPO_PATH = /^\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/;
-/** A scoped link: /owner/repo/src/branch/<ref>/<path> (the path may point at a directory or at one file). */
-const SUB_PATH = /^\/([^/]+)\/([^/]+?)\/src\/(?:branch|tag)\/([^/]+)\/(.+?)\/?$/;
+/** A scoped link: /owner/repo/src/branch|tag|commit/<ref>/<path> (the path may point at a directory or one file). */
+const SUB_PATH = /^\/([^/]+)\/([^/]+?)\/src\/(?:branch|tag|commit)\/([^/]+)\/(.+?)\/?$/;
+
+/** A full commit ref (the kept id carries no ref kind, so a page/raw link back relies on the ref's shape). */
+export function forgejoRefIsSha(ref: string): boolean {
+  return /^[0-9a-f]{40}$/i.test(ref);
+}
 
 function parseUrl(url: string): URL | null {
   try {
@@ -117,7 +122,7 @@ export function forgejoModelUrl(externalId: string): string {
   if (!parsed.ref || !parsed.path) return repoUrl;
   const ref = encodeURIComponent(parsed.ref);
   const path = parsed.path.split("/").map(encodeURIComponent).join("/");
-  return `${repoUrl}/src/branch/${ref}/${path}`;
+  return `${repoUrl}/src/${forgejoRefIsSha(parsed.ref) ? "commit" : "branch"}/${ref}/${path}`;
 }
 
 export const urls: ProviderUrls = {

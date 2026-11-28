@@ -9,6 +9,8 @@ import {
 
 const EXTRA = "THINGPORT_FORGEJO_HOSTS";
 
+const SHA = "ecdfe1d8114b073a35f9f990fd4cb7a645cd5d90";
+
 describe("forgejo urls", () => {
   const previous = process.env[EXTRA];
   beforeEach(() => {
@@ -23,10 +25,23 @@ describe("forgejo urls", () => {
     for (const id of [
       "codeberg.org/cori/openscad-designs",
       "codeberg.org/cori/openscad-designs@main:enclosure",
+      `codeberg.org/cori/openscad-designs@${SHA}:enclosure/lid.scad`,
       "codeberg.org/cori/openscad-designs@main:enclosure/lid.scad",
     ]) {
       expect(parseForgejoModelUrl(forgejoModelUrl(id))).toEqual({ externalId: id });
     }
+  });
+
+  it("a commit-scoped link parses, and its kept id links back under /src/commit/", () => {
+    const commitScopedId = `codeberg.org/cori/openscad-designs@${SHA}:enclosure/lid.scad`;
+    expect(
+      parseForgejoModelUrl(
+        `https://codeberg.org/cori/openscad-designs/src/commit/${SHA}/enclosure/lid.scad`,
+      ),
+    ).toEqual({ externalId: commitScopedId });
+    expect(forgejoModelUrl(commitScopedId)).toBe(
+      `https://codeberg.org/cori/openscad-designs/src/commit/${SHA}/enclosure/lid.scad`,
+    );
   });
 
   it("scoped ids keep their ref and path; plain ids are host/owner/repo only", () => {

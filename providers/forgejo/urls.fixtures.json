@@ -32,6 +32,14 @@
     }
   },
   {
+    "url": "https://codeberg.org/cori/openscad-designs/src/commit/ecdfe1d8114b073a35f9f990fd4cb7a645cd5d90/enclosure/lid.scad",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs@ecdfe1d8114b073a35f9f990fd4cb7a645cd5d90:enclosure/lid.scad"
+    }
+  },
+  {
     "url": "https://codeberg.org/cori/openscad-designs/src/branch/main/enclosure/lid.scad",
     "expect": {
       "provider": "forgejo",
