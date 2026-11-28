@@ -137,6 +137,7 @@ import {
 } from "../services/providerSettingsService";
 import { type AuthSlot, MANIFESTS, type ProviderId } from "../providers/index.generated";
 import { PROVIDERS as PROVIDER_BACKENDS } from "../providers/registry";
+import { extraForgejoHosts } from "../providers/forgejo/urls.generated";
 import { CARD_PREVIEWS, getCardPreview, setCardPreview } from "../services/cardPreviewService";
 import { getPrintProfilesView, PRINT_PROFILES_VIEWS, setPrintProfilesView } from "../services/printProfilesViewService";
 import { createLog } from "../services/auditLog";
@@ -200,13 +201,20 @@ async function slotsOf(provider: ProviderId, userId: string) {
   );
 }
 
-// Every provider, whether it's on, and this user's connections to it.
+// Every provider, whether it's on, and this user's connections to it. A dynamic-hosts provider (forgejo) also
+// reports the instances this server approves, so the browser's own link parsing (which can't read the env) knows
+// them too; the server authorizes its own fetches against the env list alone.
 router.get(
   "/providers",
   asyncHandler(async (req, res) => {
     const disabled = await getDisabledProviders();
     const providers = await Promise.all(
-      PROVIDERS.map(async (id) => ({ id, enabled: !disabled.has(id), slots: await slotsOf(id, req.userId!) })),
+      PROVIDERS.map(async (id) => ({
+        id,
+        enabled: !disabled.has(id),
+        slots: await slotsOf(id, req.userId!),
+        ...(id === "forgejo" ? { extraHosts: extraForgejoHosts() } : {}),
+      })),
     );
     res.json({ providers });
   }),

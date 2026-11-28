@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://codeberg.org/cori/openscad-designs",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs/",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs.git",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs/src/branch/main/enclosure",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs@main:enclosure"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs/src/commit/ecdfe1d8114b073a35f9f990fd4cb7a645cd5d90/enclosure/lid.scad",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs@commit~ecdfe1d8114b073a35f9f990fd4cb7a645cd5d90:enclosure/lid.scad"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs/src/tag/v2.1/enclosure/lid.scad",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs@tag~v2.1:enclosure/lid.scad"
+    }
+  },
+  {
+    "url": "https://codeberg.org/cori/openscad-designs/src/branch/main/enclosure/lid.scad",
+    "expect": {
+      "provider": "forgejo",
+      "kind": "model",
+      "externalId": "codeberg.org/cori/openscad-designs@main:enclosure/lid.scad"
+    }
+  },
+  {
+    "url": "https://codeberg.org/explore/repos",
+    "expect": {
+      "provider": null,
+      "kind": null
+    }
+  },
+  {
+    "url": "https://codeberg.org/api/v1/repos/cori/openscad-designs",
+    "expect": {
+      "provider": null,
+      "kind": null
+    }
+  },
+  {
+    "url": "https://fakecodeberg.org/cori/openscad-designs",
+    "expect": {
+      "provider": null,
+      "kind": null
+    }
+  },
+  {
+    "url": "https://forge-selfhosted.example/cori/openscad-designs",
+    "expect": {
+      "provider": null,
+      "kind": null
+    }
+  }
+]

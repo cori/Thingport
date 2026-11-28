@@ -45,6 +45,7 @@ describe("provider-module freeze", () => {
         "https://3dexport.com/3d-model-elephant-a001-667112",
         "https://www.qidimaker.com/en/models/detail/2077275848848752642",
         "https://www.voxelshare.com/en/models/8242660-flexi-mechanical-dragon",
+        "https://codeberg.org/cori/openscad-designs",
       ].map((url) => identifySourceModel(url)?.provider),
     ).toEqual([
       "makerworld",
@@ -69,6 +70,7 @@ describe("provider-module freeze", () => {
       "threedexport",
       "qidimaker",
       "voxelshare",
+      "forgejo",
     ]);
   });
 
@@ -97,6 +99,7 @@ describe("provider-module freeze", () => {
       "threedexport",
       "qidimaker",
       "voxelshare",
+      "forgejo",
     ]);
   });
 
@@ -152,6 +155,7 @@ describe("provider-module freeze", () => {
       "threedexport",
       "qidimaker",
       "voxelshare",
+      "forgejo",
     ]);
   });
 
@@ -356,6 +360,7 @@ describe("provider-module freeze", () => {
           "threedexport_cat_ids",
           "qidimaker_cat_ids",
           "voxelshare_cat_ids",
+          "forgejo_cat_ids",
         ].toSorted(),
       );
     } finally {

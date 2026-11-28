@@ -49,6 +49,8 @@ import qidimaker from "./qidimaker/manifest.generated";
 import { urls as qidimakerUrls } from "./qidimaker/urls.generated";
 import voxelshare from "./voxelshare/manifest.generated";
 import { urls as voxelshareUrls } from "./voxelshare/urls.generated";
+import forgejo from "./forgejo/manifest.generated";
+import { urls as forgejoUrls } from "./forgejo/urls.generated";
 
 export type {
   AuthField,
@@ -94,6 +96,7 @@ export const PROVIDER_IDS = [
   "threedexport",
   "qidimaker",
   "voxelshare",
+  "forgejo",
 ] as const;
 export type ProviderId = (typeof PROVIDER_IDS)[number];
 
@@ -121,6 +124,7 @@ export const MANIFESTS = {
   threedexport,
   qidimaker,
   voxelshare,
+  forgejo,
 } as const;
 
 /** What each site is, in two or three sentences (providers/<id>/docs.ts), for the UI that introduces a provider
@@ -172,6 +176,8 @@ export const ABOUT: { readonly [K in ProviderId]: string } = {
     "QIDI Maker is the model community of QIDI Tech, the Chinese maker of the X-Plus, X-Max and Q printers. It opened in 2026, and its models come with print profiles made in QIDI Studio for those printers.",
   voxelshare:
     "VoxelShare is the model community of Flashforge, the Chinese maker of the Adventurer and Creator printers. Its models come with print profiles for those printers, made in Flash Studio, Flashforge's own slicer.",
+  forgejo:
+    "A community-run Git forge, forked from Gitea in 2022 and developed by the non-profit Codeberg e.V. Codeberg is its flagship public instance, and the same software runs on countless self-hosted servers.",
 };
 
 /** The providers with a list for the dashboard's trending panel, in the panel's order. */
@@ -225,6 +231,7 @@ export const URLS: { readonly [K in ProviderId]: ProviderUrls } = {
   threedexport: threedexportUrls,
   qidimaker: qidimakerUrls,
   voxelshare: voxelshareUrls,
+  forgejo: forgejoUrls,
 };
 
 export function isProviderId(value: unknown): value is ProviderId {

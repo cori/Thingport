@@ -437,6 +437,7 @@
   "providerAbout.toymakr3d": "一位设计者的店铺，专做可动机器人和机甲模型——变形金刚、Megazord、高达之类，一体打印成型，关节打印出来就能活动。大多数可免费下载，其余付费出售。",
   "providerAbout.makerables": "Makera 的项目网站，桌面 CNC 在这里与 3D 打印相遇。Makera 生产 Carvera 铣床，这里的每个项目都免费，并在模型旁附上用来加工它们的 CAM 文件和加工程序。",
   "providerAbout.cgtrader": "诞生于维尔纽斯的 3D 模型交易平台，创办于 2011 年，拥有超过三百万个 3D 模型：游戏和影视素材、渲染图，以及庞大的 3D 打印模型目录，均由设计者自行出售，其中许多是免费的。",
+  "providerAbout.forgejo": "一个社区运营的 Git 代码托管平台，于 2022 年从 Gitea 分支而来，由非营利组织 Codeberg e.V. 开发。Codeberg 是其旗舰公开实例，同一软件还运行在无数自托管服务器上。",
   "providerAbout.grabcad": "一个工程师社区，2009 年创办于爱沙尼亚，2014 年起归 Stratasys 所有。它的免费模型库收录了数百万个 CAD 模型，从机械零件到整套装配体，大多为 STEP 文件和原生 CAD 格式。",
   "providerAbout.meshy": "一款 AI 3D 模型生成器，大约一分钟就能把提示词或图片变成带纹理的模型。它的社区分享的成果数以十万计，并允许创作者标记出适合打印的模型。",
   "providerAbout.pixup3d": "Phrozen 的 3D 模型交易平台，出自这家台湾的树脂打印机制造商。设计者在这里出售和分享手办、胸像和桌游微缩模型，其中许多已为树脂打印预先加好支撑。",
