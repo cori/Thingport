@@ -3925,7 +3925,10 @@
       "disconnect": "Atjungti",
       "connectTitle": "Prijungti {{name}}",
       "site": "Svetainė",
-      "regions": { "main": "Tarptautinė", "cn": "Kinija" },
+      "regions": {
+        "main": "Tarptautinė",
+        "cn": "Kinija"
+      },
       "disconnectTitle": "Atjungti {{name}}?",
       "disconnectMessage": "Jūsų {{name}} raktas bus pašalintas, o importavimas iš {{name}} neveiks, kol vėl prijungsite.",
       "disconnectMessageShared": "{{name}} raktas bus pašalintas visiems šio Thingport serverio naudotojams, o importavimas iš {{name}} neveiks, kol jis vėl bus prijungtas.",
@@ -8002,246 +8005,37 @@
     }
   },
   "providers": {
-    "makerworld": {
+    "cgtrader": {
       "connect": {
         "steps": [
-          "Naršyklėje prisijunkite prie makerworld.com.",
-          "Atverkite kūrėjo įrankius (F12 arba ⌥⌘I) ir eikite į skirtuką „Network“.",
-          "Perkraukite puslapį ir pasirinkite bet kurią užklausą į makerworld.com.",
-          "Skiltyje „Request Headers“ nukopijuokite visą Cookie antraštės reikšmę ir įklijuokite ją žemiau."
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite cgtrader.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai jis ten pasikeis.",
+          "Arba rankiniu būdu: prisijunkite prie cgtrader.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Network iš naujo įkelkite puslapį, spustelėkite bet kurią cgtrader.com užklausą, nukopijuokite jos Cookie antraštę ir įklijuokite ją žemiau."
         ],
-        "placeholder": "pavyzdys: mw_session=...; mw_token=...;"
+        "placeholder": "Prisijungus siųstos cgtrader.com užklausos Cookie antraštė"
       },
       "status": {
-        "expired": "Prisijungimo galiojimas baigėsi. Vėl prijunkite MakerWorld su nauju slapuku skiltyje Konfigūracija → Šaltiniai.",
+        "notConnected": "CGTrader failus duoda tik prisijungusiems naudotojams, įskaitant ir nemokamus modelius. Prijunkite paskyrą, kad galėtumėte juos importuoti ir matyti pamėgtus modelius bei norų sąrašą.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite cgtrader.com su Thingport Grab arba vėl prijunkite CGTrader skiltyje Konfigūracija → Šaltiniai.",
         "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "MakerWorld: neprijungta"
+        "disabledReason": "CGTrader: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
       },
       "about": {
-        "summary": "Bambu Lab platforma 3D spausdinimo modeliams dalytis, daugelis jų – su suderintais spausdinimo profiliais. Tinka bet kuriam spausdintuvui, o MakerLab įrankiais modelius galima pritaikyti.",
-        "signIn": "Jūsų MakerWorld sesijos slapukas.",
-        "grab": "Pats nuskaito slapuką ir importuoja ištisas kolekcijas, neperžengdamas MakerWorld užklausų ribų.",
+        "summary": "Vilniuje įkurta daugiau nei trijų milijonų 3D modelių prekyvietė: žaidimų ir kino objektai, vizualizacijos ir didelis 3D spausdinimo katalogas, daug modelių nemokami.",
+        "signIn": "Jūsų pačių prisijungimas, failams, pamėgtiems modeliams ir norų sąrašui.",
+        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės cgtrader.com, kartu su žetonu, kurį naršyklė gavo praėjusi jos robotų patikrą.",
+        "flaresolverr": "Gauna Thingport savą robotų patikros žetoną, kad atsisiuntimams nereikėtų laukti Grab žetono.",
         "setup": [
-          "Įdiekite Thingport Grab ir vieną kartą importuokite iš MakerWorld puslapio prisijungę: jis pats prijungs MakerWorld.",
-          "Arba rankiniu būdu: nukopijuokite token slapuką iš naršyklės kūrėjo įrankių (Application → Cookies → makerworld.com).",
-          "Spustelėkite MakerWorld dešiniuoju mygtuku skiltyje Konfigūracija → Šaltiniai, pasirinkite Prijungti ir įklijuokite."
+          "Įdiekite Thingport Grab, įjunkite jį CGTrader ir atverkite cgtrader.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite prisijungus siųstos cgtrader.com užklausos Cookie antraštę ir įklijuokite ją skiltyje Konfigūracija → Šaltiniai.",
+          "Jos atsisiuntimus saugo AWS robotų patikra: nustatykite FlareSolverr arba leiskite Grab perduoti jūsų naršyklės žetoną."
         ]
       },
       "admin": {
-        "description": "Bambu Lab modelių svetainė: importai su spausdinimo profiliais ir kolekcijų sinchronizavimas."
+        "description": "Modeliai ir kiekvieno naudotojo pamėgti modeliai bei norų sąrašas. Visiems reikia paties naudotojo prisijungimo, o atsisiuntimams – dar ir robotų patikros žetono iš Grab arba FlareSolverr; be prisijungimo skaitomi tik modelių puslapiai."
       },
       "sync": {
-        "notConnected": "Prijunkite MakerWorld per Konfigūracija > Šaltiniai, kad čia matytumėte savo kolekcijas. Pagal slapuką Thingport žino, kas jūs ten esate."
-      }
-    },
-    "printables": {
-      "status": {
-        "alwaysConnected": "Printables prijungta iš karto: nereikia paskyros ar rakto."
-      },
-      "about": {
-        "summary": "Nemokama Prusa Research modelių saugykla, anksčiau vadinta PrusaPrinters, su konkursais ir Prusameters apdovanojimais. Jos failai tinka bet kuriam spausdintuvui.",
-        "signIn": "Nieko jungti nereikia.",
-        "grab": "Reikia tik jūsų privačioms kolekcijoms ir pamėgtiems modeliams, kuriuos Printables rodo tik jums.",
-        "setup": [
-          "Nieko nustatyti nereikia: įklijuokite Printables nuorodą arba importuokite iš jos puslapio su Thingport Grab.",
-          "Privačioms kolekcijoms ir pamėgtiems modeliams atverkite Printables prisijungę, su Thingport Grab."
-        ]
-      },
-      "admin": {
-        "description": "Prusa modelių svetainė: importai bei viešų ir privačių kolekcijų sinchronizavimas."
-      },
-      "sync": {
-        "notConnected": "Printables šiuo metu nepasiekiamas.",
-        "usernameHint": "Thingport parodys jūsų viešas Printables kolekcijas. Paklausiama tik kartą.",
-        "usernamePlaceholder": "@vardas arba profilio nuoroda",
-        "showing": "Rodomos @{{user}} kolekcijos.",
-        "forgetMessage": "Thingport neberodys jūsų Printables kolekcijų, o Thingport Grab nebesiųs jūsų privačių kolekcijų ir pamėgtų modelių, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius; privačių kolekcijų ir pamėgtų modelių sinchronizavimas iki tol sustos.",
-        "showingHelp": "Privačios kolekcijos ir pamėgti modeliai pridedami, kai Thingport Grab pamato jus prisijungusį Printables svetainėje, nes Printables jas rodo tik jums."
-      }
-    },
-    "thingiverse": {
-      "connect": {
-        "steps": [
-          "Prisijunkite prie thingiverse.com ir atverkite thingiverse.com/apps/create.",
-          "Sukurkite bet kokio tipo programą, pvz. „Desktop app“.",
-          "Nukopijuokite rodomą App Token ir įklijuokite jį žemiau."
-        ],
-        "placeholder": "Įklijuokite App Token",
-        "shared": "Šis raktas bendras visiems šio Thingport serverio naudotojams."
-      },
-      "status": {
-        "adminOnly": "Tai nustatyti gali tik šio Thingport serverio administratorius.",
-        "disabledReason": "Thingiverse: administratorius dar nesukonfigūravo API rakto"
-      },
-      "about": {
-        "summary": "Viena seniausių ir didžiausių naudotojų sukurtų 3D spausdinimo dizainų bibliotekų; dauguma jų nemokami ir atvirai licencijuoti.",
-        "signIn": "Vienas programėlės raktas visiems, jį nustato administratorius.",
-        "grab": "Patogu importuoti iš Thingiverse puslapių, bet nebūtina.",
-        "setup": [
-          "Prisijunkite prie thingiverse.com ir atverkite thingiverse.com/apps/create.",
-          "Sukurkite programėlę, kuriai nereikia peradresavimo adreso, pvz., Desktop app, ir nukopijuokite jos App Token.",
-          "Administratorius jį įklijuoja skiltyje Konfigūracija → Šaltiniai → Thingiverse arba Administravimas → Šaltiniai."
-        ]
-      },
-      "admin": {
-        "description": "Importai, kolekcijos ir patikę modeliai, naudojant šio Thingport serverio programėlės raktą.",
-        "keyStatus": {
-          "set": "Programėlės raktas nustatytas",
-          "missing": "Nėra programėlės rakto: Thingiverse importai neveiks, kol jo nenustatysite"
-        },
-        "key": {
-          "heading": "Thingiverse programėlės raktas (App Token)",
-          "helpText": "Sukurkite programėlę adresu thingiverse.com/apps/create (bet kokio tipo, pvz. „Desktop“) ir įklijuokite ten parodytą programėlės raktą (App Token). Tai skiriasi nuo jūsų Thingiverse prisijungimo -- tai nuolatinis raktas, susietas su registruota programėle.",
-          "statusConfigured": "Šiuo metu sukonfigūruotas programėlės raktas.",
-          "statusNotConfigured": "Programėlės raktas dar nesukonfigūruotas -- Thingiverse importas neveiks, kol jis nebus nustatytas.",
-          "tokenLabel": "Programėlės raktas",
-          "tokenPlaceholder": "Įklijuokite naują raktą, kad pakeistumėte dabartinį",
-          "tokenHelperConfigured": "Saugumo sumetimais dabartinis raktas daugiau nerodomas -- palikite tuščią, kad jį išsaugotumėte, arba įklijuokite naują, kad jį pakeistumėte.",
-          "save": "Išsaugoti",
-          "saving": "Saugoma…",
-          "clear": "Pašalinti raktą",
-          "saved": "Išsaugota.",
-          "cleared": "Programėlės raktas pašalintas.",
-          "failed": "Nepavyko išsaugoti Thingiverse nustatymų."
-        }
-      },
-      "sync": {
-        "notConnected": "Thingiverse šiame Thingport serveryje dar neprijungtas. Administratorius gali jį prijungti per Konfigūracija > Tiekėjai.",
-        "usernameHint": "Thingport parodys jūsų viešas Thingiverse kolekcijas. Paklausiama tik kartą.",
-        "usernamePlaceholder": "Vartotojo vardas arba profilio nuoroda",
-        "showing": "Rodomos viešos @{{user}} kolekcijos.",
-        "forgetMessage": "Thingport neberodys jūsų Thingiverse kolekcijų, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius."
-      }
-    },
-    "myminifactory": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite myminifactory.com prisijungę, ir jis prijungs jūsų paskyrą pats.",
-          "Arba rankiniu būdu: prisijunkite prie myminifactory.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → www.myminifactory.com nukopijuokite PHPSESSID reikšmę ir įklijuokite ją žemiau."
-        ],
-        "placeholder": "PHPSESSID reikšmė arba visa Cookie antraštė"
-      },
-      "status": {
-        "notConnected": "Nemokami modeliai importuojami ir be jos. Prijunkite paskyrą, kad galėtumėte importuoti nusipirktus modelius ir nemokamus, kuriems reikia prisijungti.",
-        "expired": "Prisijungimo galiojimas baigėsi. Atverkite myminifactory.com su Thingport Grab arba vėl prijunkite MyMiniFactory skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "MyMiniFactory: administratorius dar nesukonfigūravo API rakto"
-      },
-      "about": {
-        "summary": "Atrinktų nemokamų ir mokamų 3D spausdinimo failų parduotuvė, labiausiai žinoma stalo žaidimų miniatiūromis. Modeliai patikrinami prieš juos paskelbiant.",
-        "signIn": "API raktas, kurį nustato administratorius; jūsų prisijungimas prideda nusipirktus modelius.",
-        "grab": "Prijungia jūsų paskyrą, kai tiesiog atveriate myminifactory.com.",
-        "setup": [
-          "Administratorius sukuria programėlę myminifactory.com/settings/developer ir išsaugo jos API raktą skiltyje Administravimas → Šaltiniai.",
-          "Nusipirktiems modeliams atverkite myminifactory.com prisijungę su Thingport Grab arba įklijuokite PHPSESSID slapuką skiltyje Konfigūracija → Šaltiniai."
-        ]
-      },
-      "admin": {
-        "description": "Modeliai ir viešos kolekcijos, naudojant šio Thingport serverio API raktą; nusipirkti modeliai – per kiekvieno naudotojo MyMiniFactory paskyrą.",
-        "keyStatus": {
-          "set": "API raktas nustatytas",
-          "missing": "Nėra API rakto: MyMiniFactory importai neveiks, kol jo nenustatysite"
-        },
-        "key": {
-          "heading": "MyMiniFactory API raktas",
-          "helpText": "Sukurkite programėlę adresu myminifactory.com/settings/developer/application ir įklijuokite ten parodytą API raktą. Nemokami modeliai atsisiunčiami ir be jo, bet jis reikalingas jų informacijai ir jūsų kolekcijoms nuskaityti.",
-          "statusConfigured": "Šiuo metu sukonfigūruotas API raktas.",
-          "statusNotConfigured": "API raktas dar nesukonfigūruotas -- MyMiniFactory importas neveiks, kol jis nebus nustatytas.",
-          "tokenLabel": "API raktas",
-          "tokenPlaceholder": "Įklijuokite naują raktą, kad pakeistumėte dabartinį",
-          "tokenHelperConfigured": "Saugumo sumetimais dabartinis raktas daugiau nerodomas -- palikite tuščią, kad jį išsaugotumėte, arba įklijuokite naują, kad jį pakeistumėte.",
-          "save": "Išsaugoti",
-          "saving": "Saugoma…",
-          "clear": "Pašalinti raktą",
-          "saved": "Išsaugota.",
-          "cleared": "API raktas pašalintas.",
-          "failed": "Nepavyko išsaugoti MyMiniFactory nustatymų."
-        }
-      },
-      "sync": {
-        "notConnected": "MyMiniFactory šiame Thingport serveryje dar neprijungtas. Administratorius gali jį prijungti per Konfigūracija > Tiekėjai.",
-        "usernameHint": "Thingport parodys jūsų viešas MyMiniFactory kolekcijas. Paklausiama tik kartą.",
-        "usernamePlaceholder": "Vartotojo vardas arba profilio nuoroda",
-        "showing": "Rodomos viešos @{{user}} kolekcijos.",
-        "forgetMessage": "Thingport neberodys jūsų MyMiniFactory kolekcijų, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius."
-      }
-    },
-    "snapmaker": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite space.snapmaker.com prisijungę. Jis prijungs jūsų paskyrą ir palaikys prisijungimą galiojantį, nes Snapmaker prisijungimas galioja tik parą.",
-          "Arba rankiniu būdu: prisijunkite prie space.snapmaker.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → space.snapmaker.com nukopijuokite login_access_token reikšmę ir įklijuokite ją žemiau. Įklijuotas rankiniu būdu, jis galioja parą."
-        ],
-        "placeholder": "login_access_token reikšmė arba visa Cookie antraštė",
-        "cn": {
-          "steps": [
-            "Paprasčiausia: su Thingport Grab tiesiog atverkite space.snapmaker.cn prisijungę. Jis prijungs jūsų paskyrą ir palaikys prisijungimą galiojantį, nes Snapmaker prisijungimas galioja tik parą.",
-            "Grab leidote Snapmaker Space dar prieš atsirandant Kinijos svetainei? Tada naršyklės plėtinių nustatymuose (prieiga prie svetainių) leiskite jį ir space.snapmaker.cn bei id.snapmaker.cn.",
-            "Arba rankiniu būdu: prisijunkite prie space.snapmaker.cn ir atverkite naršyklės kūrėjo įrankius (F12).",
-            "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → space.snapmaker.cn nukopijuokite login_access_token reikšmę ir įklijuokite ją žemiau. Įklijuotas rankiniu būdu, jis galioja parą."
-          ],
-          "placeholder": "login_access_token reikšmė arba visa Cookie antraštė"
-        }
-      },
-      "status": {
-        "notConnected": "Snapmaker failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius bei savo pamėgtus ir pažymėtus modelius.",
-        "expired": "Prisijungimo galiojimas baigėsi. Atverkite space.snapmaker.com su Thingport Grab arba vėl prijunkite Snapmaker Space skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "Snapmaker Space: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai",
-        "cn": {
-          "expired": "Kinijos svetainės prisijungimo galiojimas baigėsi. Prisijunkite space.snapmaker.cn su Thingport Grab arba vėl prijunkite Snapmaker Space Kinijos svetainę skiltyje Konfigūracija → Šaltiniai.",
-          "expiredStatus": "Kinijos prisijungimas nebegalioja"
-        }
-      },
-      "about": {
-        "summary": "Snapmaker modelių platforma, sukurta jos U1 spausdintuvui. Rekomenduojami modeliai išbandomi spausdinant, profiliai suderinti spalvotam spausdinimui.",
-        "signIn": "Jūsų prisijungimas. Jis galioja parą.",
-        "grab": "Tik jis atnaujina prisijungimą. Be jo naują tektų įklijuoti kasdien.",
-        "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį Snapmaker Space ir atverkite space.snapmaker.com prisijungę (Kinijos paskyrai – space.snapmaker.cn).",
-          "Tada Grab palaiko prisijungimą galiojantį, kol naršyklė atverta.",
-          "Rankiniu būdu: įklijuokite login_access_token slapuką skiltyje Konfigūracija → Šaltiniai. Jis galioja parą."
-        ]
-      },
-      "admin": {
-        "description": "Modeliai su spausdinimo profiliais bei kiekvieno naudotojo pamėgti ir pažymėti modeliai, per kiekvieno naudotojo Snapmaker paskyrą."
-      },
-      "sync": {
-        "notConnected": "Prijunkite Snapmaker Space per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo pamėgtus ir pažymėtus modelius."
-      }
-    },
-    "makeronline": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite makeronline.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs jo laukiančius MakerOnline modelius, nes MakerOnline failus duoda tik savo puslapiams.",
-          "Arba rankiniu būdu: prisijunkite prie makeronline.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → www.makeronline.com nukopijuokite mo_access_token reikšmę ir įklijuokite ją žemiau. Ji galioja apie tris mėnesius."
-        ],
-        "placeholder": "mo_access_token reikšmė arba visa Cookie antraštė"
-      },
-      "status": {
-        "notConnected": "Prijunkite paskyrą, kad Thingport matytų jūsų pamėgtus MakerOnline modelius ir privačias kolekcijas. Failai visada atkeliauja per Thingport Grab.",
-        "expired": "Prisijungimo galiojimas baigėsi. Atverkite makeronline.com su Thingport Grab arba vėl prijunkite MakerOnline skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "MakerOnline: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
-      },
-      "about": {
-        "summary": "Anycubic modelių platforma: nemokami ir mokami modeliai, dizainerių konkursai ir DI įrankis 3D modeliams iš teksto kurti.",
-        "signIn": "Importuoti nereikia; prisijungimas prideda jūsų pamėgtus modelius ir privačias kolekcijas.",
-        "grab": "Kiekvieną MakerOnline failą atsisiunčia Grab, makeronline.com puslapyje. Kitur pradėti importai jo laukia.",
-        "setup": [
-          "Įdiekite Thingport Grab ir įjunkite jį MakerOnline.",
-          "Importuokite iš modelio puslapio arba atverkite bet kurį makeronline.com puslapį, kad atkeliautų Grab laukiantys modeliai.",
-          "Jei ten prisijungę, Grab prijungia ir jūsų paskyrą pamėgtiems modeliams ir privačioms kolekcijoms."
-        ]
-      },
-      "admin": {
-        "description": "Modeliai su spausdinimo profiliais, kolekcijos ir kiekvieno naudotojo pamėgti modeliai. Failai atkeliauja per Thingport Grab: MakerOnline juos duoda tik savo puslapiams."
-      },
-      "sync": {
-        "notConnected": "Prijunkite MakerOnline per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo pamėgtus modelius ir kolekcijas."
+        "notConnected": "Prijunkite CGTrader skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius ir norų sąrašą."
       }
     },
     "crealitycloud": {
@@ -8274,69 +8068,6 @@
       },
       "sync": {
         "notConnected": "Prijunkite Creality Cloud per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo pamėgtus modelius ir kolekcijas."
-      }
-    },
-    "nexprint": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite nexprint.com prisijungę. Jis prijungs jūsų paskyrą ir palaikys ją prijungtą, kol lankotės ten.",
-          "Arba rankiniu būdu: prisijunkite prie nexprint.com, atverkite naršyklės kūrėjo įrankius (F12) ir perkraukite puslapį.",
-          "Skiltyje Network pasirinkite bet kurią užklausą į nexprint.com/gateway, nukopijuokite jos Authorization antraštę (arba slapuką auth_token) ir įklijuokite ją žemiau."
-        ],
-        "placeholder": "Slapukas auth_token arba Authorization antraštė"
-      },
-      "status": {
-        "notConnected": "NexPrint failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite nexprint.com su Thingport Grab arba vėl prijunkite NexPrint skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "NexPrint: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
-      },
-      "about": {
-        "summary": "Atvira Elegoo modelių platforma, pradėta 2025 m. Joje Elegoo biblioteka sujungta su bendruomenės dizainais, ji veikia su Elegoo Slicer ir OrcaSlicer.",
-        "signIn": "Jūsų prisijungimas, kurį svetainė atnaujina, kol ja naudojatės.",
-        "grab": "Perduoda atnaujintą prisijungimą, kai lankotės nexprint.com.",
-        "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį NexPrint ir atverkite nexprint.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite nexprint.com/gateway užklausos Authorization antraštę ir įklijuokite skiltyje Konfigūracija → Šaltiniai."
-        ]
-      },
-      "admin": {
-        "description": "Modeliai su spausdinimo profiliais ir kolekcijos, per kiekvieno naudotojo NexPrint paskyrą."
-      },
-      "sync": {
-        "notConnected": "Prijunkite NexPrint per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo kolekcijas."
-      }
-    },
-    "thangs": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite thangs.com prisijungę. Jis prijungs jūsų paskyrą, o Thingport palaikys ją prijungtą maždaug metus.",
-          "Arba rankiniu būdu: prisijunkite prie thangs.com, atverkite naršyklės kūrėjo įrankius (F12) ir perkraukite puslapį.",
-          "Skiltyje Network pasirinkite bet kurią užklausą į thangs.com/api, nukopijuokite jos Cookie antraštę (joje yra abu raktai) ir įklijuokite žemiau."
-        ],
-        "placeholder": "Slapukas accessToken arba refreshToken, arba visa Cookie antraštė"
-      },
-      "status": {
-        "notConnected": "Thangs failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite thangs.com su Thingport Grab arba vėl prijunkite Thangs skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "Thangs: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
-      },
-      "about": {
-        "summary": "Physna sukurta 3D modelių paieškos sistema, randanti modelius ne tik pagal pavadinimą, bet ir pagal formą, su parduotuve ir dizainerių narystėmis.",
-        "signIn": "Jūsų prisijungimas; Thingport jį atnaujina maždaug metus.",
-        "grab": "Prijungia jūsų paskyrą vienu apsilankymu thangs.com.",
-        "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį Thangs ir atverkite thangs.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite thangs.com/api užklausos Cookie antraštę ir įklijuokite skiltyje Konfigūracija → Šaltiniai.",
-          "Nemokamos paskyros per dieną gali atsisiųsti ribotą modelių skaičių."
-        ]
-      },
-      "admin": {
-        "description": "Nemokami ir įsigyti modeliai, patikę modeliai ir kolekcijos, per kiekvieno naudotojo Thangs paskyrą."
-      },
-      "sync": {
-        "notConnected": "Prijunkite Thangs per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo patikusius modelius ir kolekcijas."
       }
     },
     "cults3d": {
@@ -8419,66 +8150,86 @@
         "notConnected": "Prijunkite eufyMake skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius."
       }
     },
-    "pinshape": {
+    "fab365": {
       "connect": {
         "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite pinshape.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
-          "Arba rankiniu būdu: prisijunkite prie pinshape.com pažymėję „Remember Me“, kad prisijungimas galiotų metus, ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → pinshape.com nukopijuokite remember_token reikšmę ir įklijuokite ją žemiau. Tiks ir prisijungus siųstos pinshape.com užklausos Cookie antraštė."
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite fab365.net būdami prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą, kai tik jis ten pasikeis.",
+          "Arba rankiniu būdu: prisijunkite fab365.net ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Local storage → fab365.net nukopijuokite accessToken ir refreshToken reikšmes ir įklijuokite žemiau, kiekvieną atskiroje eilutėje po jos pavadinimo (accessToken: … ir refreshToken: …). Su refreshToken Thingport prisijungimą atnaujina pats; vien accessToken nustoja veikti maždaug po 100 minučių, tada jį reikia įklijuoti iš naujo."
         ],
-        "placeholder": "remember_token slapukas arba prisijungus siųstos užklausos Cookie antraštė"
+        "placeholder": "accessToken: … ir refreshToken: …, kiekvienas atskiroje eilutėje"
       },
       "status": {
-        "notConnected": "Pinshape failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius; kolekcijos ir pamėgti modeliai skaitomi ir be jos.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite pinshape.com su Thingport Grab arba vėl prijunkite Pinshape skiltyje Konfigūracija → Šaltiniai.",
+        "notConnected": "Fab365 failus duoda tik prisijungusiems nariams, įskaitant nemokamus modelius. Prijunkite paskyrą, kad importuotumėte turimus ir matytumėte mėgstamus.",
+        "expired": "Prisijungimas nebegalioja. Prisijunkite fab365.net su Thingport Grab arba iš naujo prijunkite Fab365 Konfigūracija → Tiekėjai.",
         "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "Pinshape: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+        "disabledReason": "Fab365: prijunkite paskyrą Konfigūracija → Tiekėjai"
       },
       "about": {
-        "summary": "Ilgametė bendruomenės modelių svetainė, dabar priklausanti MatterHackers: nemokami modeliai ir kolekcijos, kurias gali sekti bet kas.",
-        "signIn": "Jūsų pačių prisijungimas, failams; kolekcijos ir pamėgti modeliai skaitomi ir be jo.",
-        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės pinshape.com.",
+        "summary": "Pietų Korėjos modelių parduotuvė, garsėjanti kruopščiai suprojektuotais spaudiniais — SpaceX raketomis, sulankstomais robotais, „Star Wars“ laivais — dauguma jų pritaikyti spausdinti be atramų.",
+        "signIn": "Jūsų pačių prisijungimas failams ir mėgstamiems; modelių puslapiai skaitomi ir be jo.",
+        "grab": "Siunčia jūsų prisijungimą, kai apsilankote fab365.net, kad Thingport galėtų atsisiųsti failus ir perskaityti jūsų mėgstamus.",
         "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį Pinshape ir atverkite pinshape.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite prisijungusio pinshape.com skirtuko remember_token slapuką ir įklijuokite jį skiltyje Konfigūracija → Šaltiniai."
+          "Įdiekite Thingport Grab, įjunkite jį Fab365 ir atverkite fab365.net prisijungę.",
+          "Rankiniu būdu: nukopijuokite accessToken ir refreshToken reikšmes iš prisijungusios fab365.net kortelės vietinės saugyklos ir įklijuokite Konfigūracija → Tiekėjai, kiekvieną atskiroje eilutėje po jos pavadinimo."
         ]
       },
       "admin": {
-        "description": "Modeliai ir bet kieno kolekcijos bei pamėgti modeliai. Sąrašai skaitomi be prisijungimo; failams reikia paties naudotojo prisijungimo."
+        "description": "Modeliai ir jūsų mėgstami. Modelių puslapiai skaitomi be prisijungimo; failams reikia kiekvieno vartotojo prisijungimo. Nemokami ir turimi modeliai importuojami; mokamą ar bilietu gaunamą modelį, kurio neturite, pirma reikia nusipirkti ar iškeisti Fab365."
       },
       "sync": {
-        "notConnected": "Prijunkite Pinshape skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius ir kolekcijas."
+        "notConnected": "Prijunkite Fab365 Konfigūracija > Tiekėjai arba apsilankykite prisijungę su Thingport Grab, kad čia matytumėte mėgstamus."
       }
     },
-    "toymakr3d": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite toymakr3d.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
-          "Arba rankiniu būdu: prisijunkite prie toymakr3d.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Network iš naujo įkelkite puslapį, spustelėkite bet kurią toymakr3d.com užklausą, nukopijuokite jos Cookie antraštę ir įklijuokite ją žemiau."
-        ],
-        "placeholder": "Prisijungus siųstos toymakr3d.com užklausos Cookie antraštė"
-      },
+    "forgejo": {
       "status": {
-        "notConnected": "Toymakr3D failus duoda tik prisijungusiems naudotojams, įskaitant ir nemokamus modelius. Prijunkite paskyrą, kad galėtumėte juos importuoti ir matyti pamėgtus modelius.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite toymakr3d.com su Thingport Grab arba vėl prijunkite Toymakr3D skiltyje Konfigūracija → Šaltiniai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "Toymakr3D: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+        "alwaysConnected": "Forgejo prisijungia pats: viešoms saugykloms nereikia nei paskyros, nei rakto."
       },
       "about": {
-        "summary": "Vieno kūrėjo svetainė su judančių robotų ir mechų modeliais, dauguma jų nemokami: transformeriai, megazordai, gundamai ir panašiai.",
-        "signIn": "Jūsų pačių prisijungimas, failams ir pamėgtiems modeliams.",
-        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės toymakr3d.com.",
+        "summary": "Bendruomenės prižiūrimas Git karkasas, kurį puoselėja ne pelno siekianti organizacija Codeberg e.V., tūkstančiuose serverių — garsiausias yra Codeberg.",
+        "signIn": "Nieko jungtis nereikia: viešos saugyklos importuojamos be paskyros.",
+        "grab": "Importuoja tiesiogiai iš saugyklos puslapio Codeberg; iš pačių prieglobos serverių importas vyksta serveryje, todėl Grab niekada nereikia.",
         "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį Toymakr3D ir atverkite toymakr3d.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite prisijungus siųstos toymakr3d.com užklausos Cookie antraštę ir įklijuokite ją skiltyje Konfigūracija → Šaltiniai."
+          "Nieko nustatinėti nereikia: įklijuokite saugyklos nuorodą — į visą saugyklą, katalogą ar vieną failą — Codeberg arba pačių prieglobos serveryje, kurį administratorius yra nurodęs.",
+          "Nuoroda gali rodyti į šaką, žymę ar pataisą; importas lieka prisegtas būtent prie tos versijos."
         ]
       },
       "admin": {
-        "description": "Modeliai ir kiekvieno naudotojo pamėgti modeliai. Abiem reikia paties naudotojo prisijungimo; be jo skaitomi tik modelių puslapiai."
+        "description": "Saugyklos, katalogai ir failai iš Forgejo serverių: Codeberg iš karto, pačių prieglobos serveriai — per THINGPORT_FORGEJO_HOSTS."
       },
       "sync": {
-        "notConnected": "Prijunkite Toymakr3D skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius."
+        "notConnected": "Šiuo metu nepavyksta susisiekti su karkasu."
+      }
+    },
+    "grabcad": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite grabcad.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai jis ten pasikeis.",
+          "Arba rankiniu būdu: prisijunkite prie grabcad.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → grabcad.com nukopijuokite _grabcad_session reikšmę ir įklijuokite ją žemiau. Tiks ir prisijungus siųstos grabcad.com užklausos Cookie antraštė."
+        ],
+        "placeholder": "_grabcad_session slapukas arba prisijungus siųstos užklausos Cookie antraštė"
+      },
+      "status": {
+        "notConnected": "GrabCAD failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius; bet kieno pamėgti modeliai skaitomi ir be jos.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite grabcad.com su Thingport Grab arba vėl prijunkite GrabCAD skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "GrabCAD: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+      },
+      "about": {
+        "summary": "Stratasys inžinierių bendruomenė: nemokama milijonų CAD modelių biblioteka – nuo mašinų detalių iki ištisų mazgų, dažniausiai STEP failais.",
+        "signIn": "Jūsų pačių prisijungimas, failams; bet kieno pamėgti modeliai skaitomi ir be jo.",
+        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės grabcad.com. Jis galioja dvi dienas nuo paskutinio naudojimo ten, tad retkarčiais apsilankius jis išlieka.",
+        "setup": [
+          "Įdiekite Thingport Grab, įjunkite jį GrabCAD ir atverkite grabcad.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite prisijungusio grabcad.com skirtuko _grabcad_session slapuką ir įklijuokite jį skiltyje Konfigūracija → Šaltiniai."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai ir bet kieno pamėgti modeliai. Pamėgti modeliai skaitomi be prisijungimo; failams reikia paties naudotojo prisijungimo. Thingport importuoja jų STEP, STL, 3MF ir OBJ failus, o ne pačių CAD sistemų formatus."
+      },
+      "sync": {
+        "notConnected": "Prijunkite GrabCAD skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius."
       }
     },
     "makerables": {
@@ -8512,68 +8263,68 @@
         "notConnected": "Prijunkite Makerables skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte išsaugotus projektus."
       }
     },
-    "cgtrader": {
+    "makeronline": {
       "connect": {
         "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite cgtrader.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai jis ten pasikeis.",
-          "Arba rankiniu būdu: prisijunkite prie cgtrader.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Network iš naujo įkelkite puslapį, spustelėkite bet kurią cgtrader.com užklausą, nukopijuokite jos Cookie antraštę ir įklijuokite ją žemiau."
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite makeronline.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs jo laukiančius MakerOnline modelius, nes MakerOnline failus duoda tik savo puslapiams.",
+          "Arba rankiniu būdu: prisijunkite prie makeronline.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → www.makeronline.com nukopijuokite mo_access_token reikšmę ir įklijuokite ją žemiau. Ji galioja apie tris mėnesius."
         ],
-        "placeholder": "Prisijungus siųstos cgtrader.com užklausos Cookie antraštė"
+        "placeholder": "mo_access_token reikšmė arba visa Cookie antraštė"
       },
       "status": {
-        "notConnected": "CGTrader failus duoda tik prisijungusiems naudotojams, įskaitant ir nemokamus modelius. Prijunkite paskyrą, kad galėtumėte juos importuoti ir matyti pamėgtus modelius bei norų sąrašą.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite cgtrader.com su Thingport Grab arba vėl prijunkite CGTrader skiltyje Konfigūracija → Šaltiniai.",
+        "notConnected": "Prijunkite paskyrą, kad Thingport matytų jūsų pamėgtus MakerOnline modelius ir privačias kolekcijas. Failai visada atkeliauja per Thingport Grab.",
+        "expired": "Prisijungimo galiojimas baigėsi. Atverkite makeronline.com su Thingport Grab arba vėl prijunkite MakerOnline skiltyje Konfigūracija → Šaltiniai.",
         "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "CGTrader: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+        "disabledReason": "MakerOnline: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
       },
       "about": {
-        "summary": "Vilniuje įkurta daugiau nei trijų milijonų 3D modelių prekyvietė: žaidimų ir kino objektai, vizualizacijos ir didelis 3D spausdinimo katalogas, daug modelių nemokami.",
-        "signIn": "Jūsų pačių prisijungimas, failams, pamėgtiems modeliams ir norų sąrašui.",
-        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės cgtrader.com, kartu su žetonu, kurį naršyklė gavo praėjusi jos robotų patikrą.",
-        "flaresolverr": "Gauna Thingport savą robotų patikros žetoną, kad atsisiuntimams nereikėtų laukti Grab žetono.",
+        "summary": "Anycubic modelių platforma: nemokami ir mokami modeliai, dizainerių konkursai ir DI įrankis 3D modeliams iš teksto kurti.",
+        "signIn": "Importuoti nereikia; prisijungimas prideda jūsų pamėgtus modelius ir privačias kolekcijas.",
+        "grab": "Kiekvieną MakerOnline failą atsisiunčia Grab, makeronline.com puslapyje. Kitur pradėti importai jo laukia.",
         "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį CGTrader ir atverkite cgtrader.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite prisijungus siųstos cgtrader.com užklausos Cookie antraštę ir įklijuokite ją skiltyje Konfigūracija → Šaltiniai.",
-          "Jos atsisiuntimus saugo AWS robotų patikra: nustatykite FlareSolverr arba leiskite Grab perduoti jūsų naršyklės žetoną."
+          "Įdiekite Thingport Grab ir įjunkite jį MakerOnline.",
+          "Importuokite iš modelio puslapio arba atverkite bet kurį makeronline.com puslapį, kad atkeliautų Grab laukiantys modeliai.",
+          "Jei ten prisijungę, Grab prijungia ir jūsų paskyrą pamėgtiems modeliams ir privačioms kolekcijoms."
         ]
       },
       "admin": {
-        "description": "Modeliai ir kiekvieno naudotojo pamėgti modeliai bei norų sąrašas. Visiems reikia paties naudotojo prisijungimo, o atsisiuntimams – dar ir robotų patikros žetono iš Grab arba FlareSolverr; be prisijungimo skaitomi tik modelių puslapiai."
+        "description": "Modeliai su spausdinimo profiliais, kolekcijos ir kiekvieno naudotojo pamėgti modeliai. Failai atkeliauja per Thingport Grab: MakerOnline juos duoda tik savo puslapiams."
       },
       "sync": {
-        "notConnected": "Prijunkite CGTrader skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius ir norų sąrašą."
+        "notConnected": "Prijunkite MakerOnline per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo pamėgtus modelius ir kolekcijas."
       }
     },
-    "grabcad": {
+    "makerworld": {
       "connect": {
         "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite grabcad.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai jis ten pasikeis.",
-          "Arba rankiniu būdu: prisijunkite prie grabcad.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → grabcad.com nukopijuokite _grabcad_session reikšmę ir įklijuokite ją žemiau. Tiks ir prisijungus siųstos grabcad.com užklausos Cookie antraštė."
+          "Naršyklėje prisijunkite prie makerworld.com.",
+          "Atverkite kūrėjo įrankius (F12 arba ⌥⌘I) ir eikite į skirtuką „Network“.",
+          "Perkraukite puslapį ir pasirinkite bet kurią užklausą į makerworld.com.",
+          "Skiltyje „Request Headers“ nukopijuokite visą Cookie antraštės reikšmę ir įklijuokite ją žemiau."
         ],
-        "placeholder": "_grabcad_session slapukas arba prisijungus siųstos užklausos Cookie antraštė"
+        "placeholder": "pavyzdys: mw_session=...; mw_token=...;"
       },
       "status": {
-        "notConnected": "GrabCAD failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius; bet kieno pamėgti modeliai skaitomi ir be jos.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite grabcad.com su Thingport Grab arba vėl prijunkite GrabCAD skiltyje Konfigūracija → Šaltiniai.",
+        "expired": "Prisijungimo galiojimas baigėsi. Vėl prijunkite MakerWorld su nauju slapuku skiltyje Konfigūracija → Šaltiniai.",
         "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "GrabCAD: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+        "disabledReason": "MakerWorld: neprijungta"
       },
       "about": {
-        "summary": "Stratasys inžinierių bendruomenė: nemokama milijonų CAD modelių biblioteka – nuo mašinų detalių iki ištisų mazgų, dažniausiai STEP failais.",
-        "signIn": "Jūsų pačių prisijungimas, failams; bet kieno pamėgti modeliai skaitomi ir be jo.",
-        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės grabcad.com. Jis galioja dvi dienas nuo paskutinio naudojimo ten, tad retkarčiais apsilankius jis išlieka.",
+        "summary": "Bambu Lab platforma 3D spausdinimo modeliams dalytis, daugelis jų – su suderintais spausdinimo profiliais. Tinka bet kuriam spausdintuvui, o MakerLab įrankiais modelius galima pritaikyti.",
+        "signIn": "Jūsų MakerWorld sesijos slapukas.",
+        "grab": "Pats nuskaito slapuką ir importuoja ištisas kolekcijas, neperžengdamas MakerWorld užklausų ribų.",
         "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį GrabCAD ir atverkite grabcad.com prisijungę.",
-          "Rankiniu būdu: nukopijuokite prisijungusio grabcad.com skirtuko _grabcad_session slapuką ir įklijuokite jį skiltyje Konfigūracija → Šaltiniai."
+          "Įdiekite Thingport Grab ir vieną kartą importuokite iš MakerWorld puslapio prisijungę: jis pats prijungs MakerWorld.",
+          "Arba rankiniu būdu: nukopijuokite token slapuką iš naršyklės kūrėjo įrankių (Application → Cookies → makerworld.com).",
+          "Spustelėkite MakerWorld dešiniuoju mygtuku skiltyje Konfigūracija → Šaltiniai, pasirinkite Prijungti ir įklijuokite."
         ]
       },
       "admin": {
-        "description": "Modeliai ir bet kieno pamėgti modeliai. Pamėgti modeliai skaitomi be prisijungimo; failams reikia paties naudotojo prisijungimo. Thingport importuoja jų STEP, STL, 3MF ir OBJ failus, o ne pačių CAD sistemų formatus."
+        "description": "Bambu Lab modelių svetainė: importai su spausdinimo profiliais ir kolekcijų sinchronizavimas."
       },
       "sync": {
-        "notConnected": "Prijunkite GrabCAD skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius."
+        "notConnected": "Prijunkite MakerWorld per Konfigūracija > Šaltiniai, kad čia matytumėte savo kolekcijas. Pagal slapuką Thingport žino, kas jūs ten esate."
       }
     },
     "meshy": {
@@ -8618,6 +8369,91 @@
         "notConnected": "Prijunkite Meshy skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte savo sugeneruotus modelius ir kolekcijas."
       }
     },
+    "myminifactory": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite myminifactory.com prisijungę, ir jis prijungs jūsų paskyrą pats.",
+          "Arba rankiniu būdu: prisijunkite prie myminifactory.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → www.myminifactory.com nukopijuokite PHPSESSID reikšmę ir įklijuokite ją žemiau."
+        ],
+        "placeholder": "PHPSESSID reikšmė arba visa Cookie antraštė"
+      },
+      "status": {
+        "notConnected": "Nemokami modeliai importuojami ir be jos. Prijunkite paskyrą, kad galėtumėte importuoti nusipirktus modelius ir nemokamus, kuriems reikia prisijungti.",
+        "expired": "Prisijungimo galiojimas baigėsi. Atverkite myminifactory.com su Thingport Grab arba vėl prijunkite MyMiniFactory skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "MyMiniFactory: administratorius dar nesukonfigūravo API rakto"
+      },
+      "about": {
+        "summary": "Atrinktų nemokamų ir mokamų 3D spausdinimo failų parduotuvė, labiausiai žinoma stalo žaidimų miniatiūromis. Modeliai patikrinami prieš juos paskelbiant.",
+        "signIn": "API raktas, kurį nustato administratorius; jūsų prisijungimas prideda nusipirktus modelius.",
+        "grab": "Prijungia jūsų paskyrą, kai tiesiog atveriate myminifactory.com.",
+        "setup": [
+          "Administratorius sukuria programėlę myminifactory.com/settings/developer ir išsaugo jos API raktą skiltyje Administravimas → Šaltiniai.",
+          "Nusipirktiems modeliams atverkite myminifactory.com prisijungę su Thingport Grab arba įklijuokite PHPSESSID slapuką skiltyje Konfigūracija → Šaltiniai."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai ir viešos kolekcijos, naudojant šio Thingport serverio API raktą; nusipirkti modeliai – per kiekvieno naudotojo MyMiniFactory paskyrą.",
+        "keyStatus": {
+          "set": "API raktas nustatytas",
+          "missing": "Nėra API rakto: MyMiniFactory importai neveiks, kol jo nenustatysite"
+        },
+        "key": {
+          "heading": "MyMiniFactory API raktas",
+          "helpText": "Sukurkite programėlę adresu myminifactory.com/settings/developer/application ir įklijuokite ten parodytą API raktą. Nemokami modeliai atsisiunčiami ir be jo, bet jis reikalingas jų informacijai ir jūsų kolekcijoms nuskaityti.",
+          "statusConfigured": "Šiuo metu sukonfigūruotas API raktas.",
+          "statusNotConfigured": "API raktas dar nesukonfigūruotas -- MyMiniFactory importas neveiks, kol jis nebus nustatytas.",
+          "tokenLabel": "API raktas",
+          "tokenPlaceholder": "Įklijuokite naują raktą, kad pakeistumėte dabartinį",
+          "tokenHelperConfigured": "Saugumo sumetimais dabartinis raktas daugiau nerodomas -- palikite tuščią, kad jį išsaugotumėte, arba įklijuokite naują, kad jį pakeistumėte.",
+          "save": "Išsaugoti",
+          "saving": "Saugoma…",
+          "clear": "Pašalinti raktą",
+          "saved": "Išsaugota.",
+          "cleared": "API raktas pašalintas.",
+          "failed": "Nepavyko išsaugoti MyMiniFactory nustatymų."
+        }
+      },
+      "sync": {
+        "notConnected": "MyMiniFactory šiame Thingport serveryje dar neprijungtas. Administratorius gali jį prijungti per Konfigūracija > Tiekėjai.",
+        "usernameHint": "Thingport parodys jūsų viešas MyMiniFactory kolekcijas. Paklausiama tik kartą.",
+        "usernamePlaceholder": "Vartotojo vardas arba profilio nuoroda",
+        "showing": "Rodomos viešos @{{user}} kolekcijos.",
+        "forgetMessage": "Thingport neberodys jūsų MyMiniFactory kolekcijų, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius."
+      }
+    },
+    "nexprint": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite nexprint.com prisijungę. Jis prijungs jūsų paskyrą ir palaikys ją prijungtą, kol lankotės ten.",
+          "Arba rankiniu būdu: prisijunkite prie nexprint.com, atverkite naršyklės kūrėjo įrankius (F12) ir perkraukite puslapį.",
+          "Skiltyje Network pasirinkite bet kurią užklausą į nexprint.com/gateway, nukopijuokite jos Authorization antraštę (arba slapuką auth_token) ir įklijuokite ją žemiau."
+        ],
+        "placeholder": "Slapukas auth_token arba Authorization antraštė"
+      },
+      "status": {
+        "notConnected": "NexPrint failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite nexprint.com su Thingport Grab arba vėl prijunkite NexPrint skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "NexPrint: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+      },
+      "about": {
+        "summary": "Atvira Elegoo modelių platforma, pradėta 2025 m. Joje Elegoo biblioteka sujungta su bendruomenės dizainais, ji veikia su Elegoo Slicer ir OrcaSlicer.",
+        "signIn": "Jūsų prisijungimas, kurį svetainė atnaujina, kol ja naudojatės.",
+        "grab": "Perduoda atnaujintą prisijungimą, kai lankotės nexprint.com.",
+        "setup": [
+          "Įdiekite Thingport Grab, įjunkite jį NexPrint ir atverkite nexprint.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite nexprint.com/gateway užklausos Authorization antraštę ir įklijuokite skiltyje Konfigūracija → Šaltiniai."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai su spausdinimo profiliais ir kolekcijos, per kiekvieno naudotojo NexPrint paskyrą."
+      },
+      "sync": {
+        "notConnected": "Prijunkite NexPrint per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo kolekcijas."
+      }
+    },
     "owlcad": {
       "status": {
         "alwaysConnected": "OwlCAD prijungtas iš karto: jam nereikia nei paskyros, nei rakto."
@@ -8636,6 +8472,37 @@
       },
       "sync": {
         "notConnected": "Šiuo metu OwlCAD nepasiekiamas."
+      }
+    },
+    "pinshape": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite pinshape.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
+          "Arba rankiniu būdu: prisijunkite prie pinshape.com pažymėję „Remember Me“, kad prisijungimas galiotų metus, ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → pinshape.com nukopijuokite remember_token reikšmę ir įklijuokite ją žemiau. Tiks ir prisijungus siųstos pinshape.com užklausos Cookie antraštė."
+        ],
+        "placeholder": "remember_token slapukas arba prisijungus siųstos užklausos Cookie antraštė"
+      },
+      "status": {
+        "notConnected": "Pinshape failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius; kolekcijos ir pamėgti modeliai skaitomi ir be jos.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite pinshape.com su Thingport Grab arba vėl prijunkite Pinshape skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "Pinshape: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+      },
+      "about": {
+        "summary": "Ilgametė bendruomenės modelių svetainė, dabar priklausanti MatterHackers: nemokami modeliai ir kolekcijos, kurias gali sekti bet kas.",
+        "signIn": "Jūsų pačių prisijungimas, failams; kolekcijos ir pamėgti modeliai skaitomi ir be jo.",
+        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės pinshape.com.",
+        "setup": [
+          "Įdiekite Thingport Grab, įjunkite jį Pinshape ir atverkite pinshape.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite prisijungusio pinshape.com skirtuko remember_token slapuką ir įklijuokite jį skiltyje Konfigūracija → Šaltiniai."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai ir bet kieno kolekcijos bei pamėgti modeliai. Sąrašai skaitomi be prisijungimo; failams reikia paties naudotojo prisijungimo."
+      },
+      "sync": {
+        "notConnected": "Prijunkite Pinshape skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius ir kolekcijas."
       }
     },
     "pixup3d": {
@@ -8675,35 +8542,191 @@
         }
       }
     },
-    "fab365": {
-      "connect": {
-        "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite fab365.net būdami prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą, kai tik jis ten pasikeis.",
-          "Arba rankiniu būdu: prisijunkite fab365.net ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Local storage → fab365.net nukopijuokite accessToken ir refreshToken reikšmes ir įklijuokite žemiau, kiekvieną atskiroje eilutėje po jos pavadinimo (accessToken: … ir refreshToken: …). Su refreshToken Thingport prisijungimą atnaujina pats; vien accessToken nustoja veikti maždaug po 100 minučių, tada jį reikia įklijuoti iš naujo."
-        ],
-        "placeholder": "accessToken: … ir refreshToken: …, kiekvienas atskiroje eilutėje"
-      },
+    "printables": {
       "status": {
-        "notConnected": "Fab365 failus duoda tik prisijungusiems nariams, įskaitant nemokamus modelius. Prijunkite paskyrą, kad importuotumėte turimus ir matytumėte mėgstamus.",
-        "expired": "Prisijungimas nebegalioja. Prisijunkite fab365.net su Thingport Grab arba iš naujo prijunkite Fab365 Konfigūracija → Tiekėjai.",
-        "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "Fab365: prijunkite paskyrą Konfigūracija → Tiekėjai"
+        "alwaysConnected": "Printables prijungta iš karto: nereikia paskyros ar rakto."
       },
       "about": {
-        "summary": "Pietų Korėjos modelių parduotuvė, garsėjanti kruopščiai suprojektuotais spaudiniais — SpaceX raketomis, sulankstomais robotais, „Star Wars“ laivais — dauguma jų pritaikyti spausdinti be atramų.",
-        "signIn": "Jūsų pačių prisijungimas failams ir mėgstamiems; modelių puslapiai skaitomi ir be jo.",
-        "grab": "Siunčia jūsų prisijungimą, kai apsilankote fab365.net, kad Thingport galėtų atsisiųsti failus ir perskaityti jūsų mėgstamus.",
+        "summary": "Nemokama Prusa Research modelių saugykla, anksčiau vadinta PrusaPrinters, su konkursais ir Prusameters apdovanojimais. Jos failai tinka bet kuriam spausdintuvui.",
+        "signIn": "Nieko jungti nereikia.",
+        "grab": "Reikia tik jūsų privačioms kolekcijoms ir pamėgtiems modeliams, kuriuos Printables rodo tik jums.",
         "setup": [
-          "Įdiekite Thingport Grab, įjunkite jį Fab365 ir atverkite fab365.net prisijungę.",
-          "Rankiniu būdu: nukopijuokite accessToken ir refreshToken reikšmes iš prisijungusios fab365.net kortelės vietinės saugyklos ir įklijuokite Konfigūracija → Tiekėjai, kiekvieną atskiroje eilutėje po jos pavadinimo."
+          "Nieko nustatyti nereikia: įklijuokite Printables nuorodą arba importuokite iš jos puslapio su Thingport Grab.",
+          "Privačioms kolekcijoms ir pamėgtiems modeliams atverkite Printables prisijungę, su Thingport Grab."
         ]
       },
       "admin": {
-        "description": "Modeliai ir jūsų mėgstami. Modelių puslapiai skaitomi be prisijungimo; failams reikia kiekvieno vartotojo prisijungimo. Nemokami ir turimi modeliai importuojami; mokamą ar bilietu gaunamą modelį, kurio neturite, pirma reikia nusipirkti ar iškeisti Fab365."
+        "description": "Prusa modelių svetainė: importai bei viešų ir privačių kolekcijų sinchronizavimas."
       },
       "sync": {
-        "notConnected": "Prijunkite Fab365 Konfigūracija > Tiekėjai arba apsilankykite prisijungę su Thingport Grab, kad čia matytumėte mėgstamus."
+        "notConnected": "Printables šiuo metu nepasiekiamas.",
+        "usernameHint": "Thingport parodys jūsų viešas Printables kolekcijas. Paklausiama tik kartą.",
+        "usernamePlaceholder": "@vardas arba profilio nuoroda",
+        "showing": "Rodomos @{{user}} kolekcijos.",
+        "forgetMessage": "Thingport neberodys jūsų Printables kolekcijų, o Thingport Grab nebesiųs jūsų privačių kolekcijų ir pamėgtų modelių, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius; privačių kolekcijų ir pamėgtų modelių sinchronizavimas iki tol sustos.",
+        "showingHelp": "Privačios kolekcijos ir pamėgti modeliai pridedami, kai Thingport Grab pamato jus prisijungusį Printables svetainėje, nes Printables jas rodo tik jums."
+      }
+    },
+    "qidimaker": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite www.qidimaker.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
+          "Arba rankiniu būdu: prisijunkite prie www.qidimaker.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → https://www.qidimaker.com nukopijuokite slapuko token reikšmę ir įklijuokite ją žemiau."
+        ],
+        "placeholder": "Slapuko token reikšmė"
+      },
+      "status": {
+        "notConnected": "Prijunkite paskyrą, kad Thingport matytų jūsų pamėgtus QIDI Maker modelius ir privačias kolekcijas. Modeliai ir bet kieno viešos kolekcijos importuojami ir be jos.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite www.qidimaker.com su Thingport Grab arba vėl prijunkite QIDI Maker skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "QIDI Maker: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+      },
+      "about": {
+        "summary": "QIDI Tech modelių bendruomenė jos X-Plus, X-Max ir Q spausdintuvams, su QIDI Studio sukurtais spausdinimo profiliais.",
+        "signIn": "Importuoti nereikia; prisijungimas prideda jūsų kolekcijas ir pamėgtus modelius.",
+        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės www.qidimaker.com.",
+        "setup": [
+          "Importuokite bet kurio modelio nuorodą; prisijungti nereikia.",
+          "Jūsų kolekcijoms ir pamėgtiems modeliams: įdiekite Thingport Grab, įjunkite jį QIDI Maker ir atverkite www.qidimaker.com prisijungę."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai su spausdinimo profiliais, kolekcijos (kiekvieno naudotojo savos ir bet kieno viešos) ir kiekvieno naudotojo pamėgti modeliai. Modeliai ir viešos kolekcijos importuojami be prisijungimo; pamėgtiems modeliams ir privačioms kolekcijoms reikia naudotojo paties."
+      },
+      "sync": {
+        "notConnected": "Prijunkite QIDI Maker skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte savo kolekcijas ir pamėgtus modelius."
+      }
+    },
+    "snapmaker": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite space.snapmaker.com prisijungę. Jis prijungs jūsų paskyrą ir palaikys prisijungimą galiojantį, nes Snapmaker prisijungimas galioja tik parą.",
+          "Arba rankiniu būdu: prisijunkite prie space.snapmaker.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → space.snapmaker.com nukopijuokite login_access_token reikšmę ir įklijuokite ją žemiau. Įklijuotas rankiniu būdu, jis galioja parą."
+        ],
+        "placeholder": "login_access_token reikšmė arba visa Cookie antraštė",
+        "cn": {
+          "steps": [
+            "Paprasčiausia: su Thingport Grab tiesiog atverkite space.snapmaker.cn prisijungę. Jis prijungs jūsų paskyrą ir palaikys prisijungimą galiojantį, nes Snapmaker prisijungimas galioja tik parą.",
+            "Grab leidote Snapmaker Space dar prieš atsirandant Kinijos svetainei? Tada naršyklės plėtinių nustatymuose (prieiga prie svetainių) leiskite jį ir space.snapmaker.cn bei id.snapmaker.cn.",
+            "Arba rankiniu būdu: prisijunkite prie space.snapmaker.cn ir atverkite naršyklės kūrėjo įrankius (F12).",
+            "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → space.snapmaker.cn nukopijuokite login_access_token reikšmę ir įklijuokite ją žemiau. Įklijuotas rankiniu būdu, jis galioja parą."
+          ],
+          "placeholder": "login_access_token reikšmė arba visa Cookie antraštė"
+        }
+      },
+      "status": {
+        "notConnected": "Snapmaker failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius bei savo pamėgtus ir pažymėtus modelius.",
+        "expired": "Prisijungimo galiojimas baigėsi. Atverkite space.snapmaker.com su Thingport Grab arba vėl prijunkite Snapmaker Space skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "Snapmaker Space: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai",
+        "cn": {
+          "expired": "Kinijos svetainės prisijungimo galiojimas baigėsi. Prisijunkite space.snapmaker.cn su Thingport Grab arba vėl prijunkite Snapmaker Space Kinijos svetainę skiltyje Konfigūracija → Šaltiniai.",
+          "expiredStatus": "Kinijos prisijungimas nebegalioja"
+        }
+      },
+      "about": {
+        "summary": "Snapmaker modelių platforma, sukurta jos U1 spausdintuvui. Rekomenduojami modeliai išbandomi spausdinant, profiliai suderinti spalvotam spausdinimui.",
+        "signIn": "Jūsų prisijungimas. Jis galioja parą.",
+        "grab": "Tik jis atnaujina prisijungimą. Be jo naują tektų įklijuoti kasdien.",
+        "setup": [
+          "Įdiekite Thingport Grab, įjunkite jį Snapmaker Space ir atverkite space.snapmaker.com prisijungę (Kinijos paskyrai – space.snapmaker.cn).",
+          "Tada Grab palaiko prisijungimą galiojantį, kol naršyklė atverta.",
+          "Rankiniu būdu: įklijuokite login_access_token slapuką skiltyje Konfigūracija → Šaltiniai. Jis galioja parą."
+        ]
+      },
+      "admin": {
+        "description": "Modeliai su spausdinimo profiliais bei kiekvieno naudotojo pamėgti ir pažymėti modeliai, per kiekvieno naudotojo Snapmaker paskyrą."
+      },
+      "sync": {
+        "notConnected": "Prijunkite Snapmaker Space per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo pamėgtus ir pažymėtus modelius."
+      }
+    },
+    "thangs": {
+      "connect": {
+        "steps": [
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite thangs.com prisijungę. Jis prijungs jūsų paskyrą, o Thingport palaikys ją prijungtą maždaug metus.",
+          "Arba rankiniu būdu: prisijunkite prie thangs.com, atverkite naršyklės kūrėjo įrankius (F12) ir perkraukite puslapį.",
+          "Skiltyje Network pasirinkite bet kurią užklausą į thangs.com/api, nukopijuokite jos Cookie antraštę (joje yra abu raktai) ir įklijuokite žemiau."
+        ],
+        "placeholder": "Slapukas accessToken arba refreshToken, arba visa Cookie antraštė"
+      },
+      "status": {
+        "notConnected": "Thangs failus duoda tik prisijungusiems naudotojams. Prijunkite paskyrą, kad galėtumėte importuoti jo modelius.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite thangs.com su Thingport Grab arba vėl prijunkite Thangs skiltyje Konfigūracija → Šaltiniai.",
+        "expiredStatus": "Prisijungimas nebegalioja",
+        "disabledReason": "Thangs: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+      },
+      "about": {
+        "summary": "Physna sukurta 3D modelių paieškos sistema, randanti modelius ne tik pagal pavadinimą, bet ir pagal formą, su parduotuve ir dizainerių narystėmis.",
+        "signIn": "Jūsų prisijungimas; Thingport jį atnaujina maždaug metus.",
+        "grab": "Prijungia jūsų paskyrą vienu apsilankymu thangs.com.",
+        "setup": [
+          "Įdiekite Thingport Grab, įjunkite jį Thangs ir atverkite thangs.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite thangs.com/api užklausos Cookie antraštę ir įklijuokite skiltyje Konfigūracija → Šaltiniai.",
+          "Nemokamos paskyros per dieną gali atsisiųsti ribotą modelių skaičių."
+        ]
+      },
+      "admin": {
+        "description": "Nemokami ir įsigyti modeliai, patikę modeliai ir kolekcijos, per kiekvieno naudotojo Thangs paskyrą."
+      },
+      "sync": {
+        "notConnected": "Prijunkite Thangs per Konfigūracija > Šaltiniai arba atverkite jį su Thingport Grab, kad čia matytumėte savo patikusius modelius ir kolekcijas."
+      }
+    },
+    "thingiverse": {
+      "connect": {
+        "steps": [
+          "Prisijunkite prie thingiverse.com ir atverkite thingiverse.com/apps/create.",
+          "Sukurkite bet kokio tipo programą, pvz. „Desktop app“.",
+          "Nukopijuokite rodomą App Token ir įklijuokite jį žemiau."
+        ],
+        "placeholder": "Įklijuokite App Token",
+        "shared": "Šis raktas bendras visiems šio Thingport serverio naudotojams."
+      },
+      "status": {
+        "adminOnly": "Tai nustatyti gali tik šio Thingport serverio administratorius.",
+        "disabledReason": "Thingiverse: administratorius dar nesukonfigūravo API rakto"
+      },
+      "about": {
+        "summary": "Viena seniausių ir didžiausių naudotojų sukurtų 3D spausdinimo dizainų bibliotekų; dauguma jų nemokami ir atvirai licencijuoti.",
+        "signIn": "Vienas programėlės raktas visiems, jį nustato administratorius.",
+        "grab": "Patogu importuoti iš Thingiverse puslapių, bet nebūtina.",
+        "setup": [
+          "Prisijunkite prie thingiverse.com ir atverkite thingiverse.com/apps/create.",
+          "Sukurkite programėlę, kuriai nereikia peradresavimo adreso, pvz., Desktop app, ir nukopijuokite jos App Token.",
+          "Administratorius jį įklijuoja skiltyje Konfigūracija → Šaltiniai → Thingiverse arba Administravimas → Šaltiniai."
+        ]
+      },
+      "admin": {
+        "description": "Importai, kolekcijos ir patikę modeliai, naudojant šio Thingport serverio programėlės raktą.",
+        "keyStatus": {
+          "set": "Programėlės raktas nustatytas",
+          "missing": "Nėra programėlės rakto: Thingiverse importai neveiks, kol jo nenustatysite"
+        },
+        "key": {
+          "heading": "Thingiverse programėlės raktas (App Token)",
+          "helpText": "Sukurkite programėlę adresu thingiverse.com/apps/create (bet kokio tipo, pvz. „Desktop“) ir įklijuokite ten parodytą programėlės raktą (App Token). Tai skiriasi nuo jūsų Thingiverse prisijungimo -- tai nuolatinis raktas, susietas su registruota programėle.",
+          "statusConfigured": "Šiuo metu sukonfigūruotas programėlės raktas.",
+          "statusNotConfigured": "Programėlės raktas dar nesukonfigūruotas -- Thingiverse importas neveiks, kol jis nebus nustatytas.",
+          "tokenLabel": "Programėlės raktas",
+          "tokenPlaceholder": "Įklijuokite naują raktą, kad pakeistumėte dabartinį",
+          "tokenHelperConfigured": "Saugumo sumetimais dabartinis raktas daugiau nerodomas -- palikite tuščią, kad jį išsaugotumėte, arba įklijuokite naują, kad jį pakeistumėte.",
+          "save": "Išsaugoti",
+          "saving": "Saugoma…",
+          "clear": "Pašalinti raktą",
+          "saved": "Išsaugota.",
+          "cleared": "Programėlės raktas pašalintas.",
+          "failed": "Nepavyko išsaugoti Thingiverse nustatymų."
+        }
+      },
+      "sync": {
+        "notConnected": "Thingiverse šiame Thingport serveryje dar neprijungtas. Administratorius gali jį prijungti per Konfigūracija > Tiekėjai.",
+        "usernameHint": "Thingport parodys jūsų viešas Thingiverse kolekcijas. Paklausiama tik kartą.",
+        "usernamePlaceholder": "Vartotojo vardas arba profilio nuoroda",
+        "showing": "Rodomos viešos @{{user}} kolekcijos.",
+        "forgetMessage": "Thingport neberodys jūsų Thingiverse kolekcijų, kol vėl nurodysite vartotojo vardą. Jau nustatyti sinchronizavimai išsaugos savo modelius."
       }
     },
     "threedexport": {
@@ -8737,35 +8760,35 @@
         "notConnected": "Prijunkite 3DExport skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame prisijungę su Thingport Grab, kad čia matytumėte savo kolekcijas."
       }
     },
-    "qidimaker": {
+    "toymakr3d": {
       "connect": {
         "steps": [
-          "Paprasčiausia: su Thingport Grab tiesiog atverkite www.qidimaker.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
-          "Arba rankiniu būdu: prisijunkite prie www.qidimaker.com ir atverkite naršyklės kūrėjo įrankius (F12).",
-          "Skiltyje Application (Chrome, Edge) arba Storage (Firefox) → Cookies → https://www.qidimaker.com nukopijuokite slapuko token reikšmę ir įklijuokite ją žemiau."
+          "Paprasčiausia: su Thingport Grab tiesiog atverkite toymakr3d.com prisijungę. Jis prijungs jūsų paskyrą ir atsiųs naują prisijungimą kaskart, kai ten vėl prisijungsite.",
+          "Arba rankiniu būdu: prisijunkite prie toymakr3d.com ir atverkite naršyklės kūrėjo įrankius (F12).",
+          "Skiltyje Network iš naujo įkelkite puslapį, spustelėkite bet kurią toymakr3d.com užklausą, nukopijuokite jos Cookie antraštę ir įklijuokite ją žemiau."
         ],
-        "placeholder": "Slapuko token reikšmė"
+        "placeholder": "Prisijungus siųstos toymakr3d.com užklausos Cookie antraštė"
       },
       "status": {
-        "notConnected": "Prijunkite paskyrą, kad Thingport matytų jūsų pamėgtus QIDI Maker modelius ir privačias kolekcijas. Modeliai ir bet kieno viešos kolekcijos importuojami ir be jos.",
-        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite www.qidimaker.com su Thingport Grab arba vėl prijunkite QIDI Maker skiltyje Konfigūracija → Šaltiniai.",
+        "notConnected": "Toymakr3D failus duoda tik prisijungusiems naudotojams, įskaitant ir nemokamus modelius. Prijunkite paskyrą, kad galėtumėte juos importuoti ir matyti pamėgtus modelius.",
+        "expired": "Prisijungimo galiojimas baigėsi. Prisijunkite toymakr3d.com su Thingport Grab arba vėl prijunkite Toymakr3D skiltyje Konfigūracija → Šaltiniai.",
         "expiredStatus": "Prisijungimas nebegalioja",
-        "disabledReason": "QIDI Maker: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
+        "disabledReason": "Toymakr3D: prijunkite paskyrą skiltyje Konfigūracija → Šaltiniai"
       },
       "about": {
-        "summary": "QIDI Tech modelių bendruomenė jos X-Plus, X-Max ir Q spausdintuvams, su QIDI Studio sukurtais spausdinimo profiliais.",
-        "signIn": "Importuoti nereikia; prisijungimas prideda jūsų kolekcijas ir pamėgtus modelius.",
-        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės www.qidimaker.com.",
+        "summary": "Vieno kūrėjo svetainė su judančių robotų ir mechų modeliais, dauguma jų nemokami: transformeriai, megazordai, gundamai ir panašiai.",
+        "signIn": "Jūsų pačių prisijungimas, failams ir pamėgtiems modeliams.",
+        "grab": "Atsiunčia jūsų prisijungimą, kai lankotės toymakr3d.com.",
         "setup": [
-          "Importuokite bet kurio modelio nuorodą; prisijungti nereikia.",
-          "Jūsų kolekcijoms ir pamėgtiems modeliams: įdiekite Thingport Grab, įjunkite jį QIDI Maker ir atverkite www.qidimaker.com prisijungę."
+          "Įdiekite Thingport Grab, įjunkite jį Toymakr3D ir atverkite toymakr3d.com prisijungę.",
+          "Rankiniu būdu: nukopijuokite prisijungus siųstos toymakr3d.com užklausos Cookie antraštę ir įklijuokite ją skiltyje Konfigūracija → Šaltiniai."
         ]
       },
       "admin": {
-        "description": "Modeliai su spausdinimo profiliais, kolekcijos (kiekvieno naudotojo savos ir bet kieno viešos) ir kiekvieno naudotojo pamėgti modeliai. Modeliai ir viešos kolekcijos importuojami be prisijungimo; pamėgtiems modeliams ir privačioms kolekcijoms reikia naudotojo paties."
+        "description": "Modeliai ir kiekvieno naudotojo pamėgti modeliai. Abiem reikia paties naudotojo prisijungimo; be jo skaitomi tik modelių puslapiai."
       },
       "sync": {
-        "notConnected": "Prijunkite QIDI Maker skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte savo kolekcijas ir pamėgtus modelius."
+        "notConnected": "Prijunkite Toymakr3D skiltyje Konfigūracija > Šaltiniai arba apsilankykite jame su Thingport Grab, kad čia matytumėte pamėgtus modelius."
       }
     },
     "voxelshare": {

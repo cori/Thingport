@@ -39,21 +39,17 @@ describe("forgejo urls", () => {
   it("a ref-scoped link keeps its kind: commit and tag links back to matching URL forms", () => {
     const commitScopedId = `codeberg.org/cori/openscad-designs@commit~${SHA}:enclosure/lid.scad`;
     expect(
-      parseForgejoModelUrl(
-        `https://codeberg.org/cori/openscad-designs/src/commit/${SHA}/enclosure/lid.scad`,
-      ),
+      parseForgejoModelUrl(`https://codeberg.org/cori/openscad-designs/src/commit/${SHA}/enclosure/lid.scad`),
     ).toEqual({ externalId: commitScopedId });
     expect(forgejoModelUrl(commitScopedId)).toBe(
       `https://codeberg.org/cori/openscad-designs/src/commit/${SHA}/enclosure/lid.scad`,
     );
 
     const tagScopedId = "codeberg.org/cori/openscad-designs@tag~v2.1:enclosure";
-    expect(
-      parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/tag/v2.1/enclosure"),
-    ).toEqual({ externalId: tagScopedId });
-    expect(forgejoModelUrl(tagScopedId)).toBe(
-      "https://codeberg.org/cori/openscad-designs/src/tag/v2.1/enclosure",
-    );
+    expect(parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/tag/v2.1/enclosure")).toEqual({
+      externalId: tagScopedId,
+    });
+    expect(forgejoModelUrl(tagScopedId)).toBe("https://codeberg.org/cori/openscad-designs/src/tag/v2.1/enclosure");
   });
 
   it("scoped ids keep their ref and path; plain ids are host/owner/repo only", () => {
@@ -84,12 +80,10 @@ describe("forgejo urls", () => {
   });
 
   it("encoded refs and paths are decoded once; malformed escapes reject the link", () => {
-    expect(
-      parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/branch/caf%C3%A9/lid.scad"),
-    ).toEqual({ externalId: "codeberg.org/cori/openscad-designs@café:lid.scad" });
-    expect(
-      parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/branch/main/lid%ZZ.scad"),
-    ).toBeNull();
+    expect(parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/branch/caf%C3%A9/lid.scad")).toEqual({
+      externalId: "codeberg.org/cori/openscad-designs@café:lid.scad",
+    });
+    expect(parseForgejoModelUrl("https://codeberg.org/cori/openscad-designs/src/branch/main/lid%ZZ.scad")).toBeNull();
   });
 
   it("refuses ids of hosts nothing recognizes", () => {

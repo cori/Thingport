@@ -3827,7 +3827,10 @@
       "disconnect": "Déconnecter",
       "connectTitle": "Connecter {{name}}",
       "site": "Site",
-      "regions": { "main": "International", "cn": "Chine" },
+      "regions": {
+        "main": "International",
+        "cn": "Chine"
+      },
       "disconnectTitle": "Déconnecter {{name}} ?",
       "disconnectMessage": "Votre clé {{name}} est supprimée, et les importations depuis {{name}} cessent de fonctionner jusqu’à ce que vous la reconnectiez.",
       "disconnectMessageShared": "Le jeton {{name}} est supprimé pour tous les utilisateurs de cette instance Thingport, et les importations depuis {{name}} cessent de fonctionner jusqu’à sa reconnexion.",
@@ -7833,246 +7836,37 @@
     }
   },
   "providers": {
-    "makerworld": {
+    "cgtrader": {
       "connect": {
         "steps": [
-          "Connectez-vous à makerworld.com dans votre navigateur.",
-          "Ouvrez les outils de développement (F12 ou ⌥⌘I) et allez dans l’onglet Réseau.",
-          "Rechargez la page et sélectionnez n’importe quelle requête vers makerworld.com.",
-          "Sous Request Headers (en-têtes de requête), copiez la valeur complète de l’en-tête Cookie et collez-la ci-dessous."
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir cgtrader.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois qu’elle change là-bas.",
+          "Ou manuellement : connectez-vous à cgtrader.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Dans l’onglet Réseau, rechargez la page, cliquez sur n’importe quelle requête vers cgtrader.com, copiez son en-tête Cookie et collez-le ci-dessous."
         ],
-        "placeholder": "exemple : mw_session=...; mw_token=...;"
+        "placeholder": "L’en-tête Cookie d’une requête à cgtrader.com faite en étant connecté"
       },
       "status": {
-        "expired": "La connexion a expiré. Reconnectez MakerWorld avec un cookie récent dans Configuration → Fournisseurs.",
+        "notConnected": "CGTrader ne remet ses fichiers qu’aux utilisateurs connectés, modèles gratuits compris. Reliez votre compte pour les importer et pour lire vos modèles aimés et votre liste de souhaits.",
+        "expired": "La connexion a expiré. Connectez-vous à cgtrader.com avec Thingport Grab, ou reconnectez CGTrader dans Configuration → Fournisseurs.",
         "expiredStatus": "Connexion expirée",
-        "disabledReason": "MakerWorld : non connecté"
+        "disabledReason": "CGTrader : connectez votre compte dans Configuration → Fournisseurs"
       },
       "about": {
-        "summary": "La plateforme de Bambu Lab pour partager des modèles imprimables en 3D, dont beaucoup avec des profils d’impression optimisés. Ouverte à toutes les imprimantes, avec les outils MakerLab pour personnaliser les modèles.",
-        "signIn": "Votre propre cookie de session MakerWorld.",
-        "grab": "Lit le cookie pour vous, et importe des collections entières sans se heurter aux limites de fréquence de MakerWorld.",
+        "summary": "Une place de marché fondée à Vilnius, riche de plus de trois millions de modèles 3D : ressources pour le jeu et le cinéma, rendus et un vaste catalogue d’impression 3D, dont beaucoup gratuits.",
+        "signIn": "Votre propre connexion, pour les fichiers, vos « J’aime » et votre liste de souhaits.",
+        "grab": "Envoie votre connexion lorsque vous visitez cgtrader.com, avec le jeton que votre navigateur a obtenu en passant son contrôle anti-robots.",
+        "flaresolverr": "Obtient pour Thingport son propre jeton du contrôle anti-robots, pour que les téléchargements n’attendent pas celui de Grab.",
         "setup": [
-          "Installez Thingport Grab et importez une fois depuis une page MakerWorld en étant connecté : MakerWorld est alors relié pour vous.",
-          "Ou manuellement : copiez le cookie token depuis les outils de développement de votre navigateur (Application → Cookies → makerworld.com).",
-          "Faites un clic droit sur MakerWorld dans Configuration → Fournisseurs, choisissez Connecter et collez-le."
+          "Installez Thingport Grab, activez-le sur CGTrader et ouvrez cgtrader.com en étant connecté.",
+          "Manuellement : copiez l’en-tête Cookie d’une requête à cgtrader.com faite en étant connecté et collez-le dans Configuration → Fournisseurs.",
+          "Ses téléchargements sont derrière le contrôle anti-robots d’AWS : configurez FlareSolverr, ou laissez Grab transmettre le jeton de votre navigateur."
         ]
       },
       "admin": {
-        "description": "Le site de modèles de Bambu Lab : importations avec profils d’impression, et collections à synchroniser."
+        "description": "Les modèles, et les modèles aimés et la liste de souhaits de chaque utilisateur. Tout demande la connexion de l’utilisateur, et les téléchargements aussi un jeton du contrôle anti-robots venant de Grab ou de FlareSolverr ; seules les pages des modèles se lisent sans elle."
       },
       "sync": {
-        "notConnected": "Connectez MakerWorld dans Configuration > Fournisseurs pour voir ici vos collections. Son cookie indique à Thingport qui vous êtes sur ce site."
-      }
-    },
-    "printables": {
-      "status": {
-        "alwaysConnected": "Printables est connecté par défaut : il ne nécessite ni compte ni clé."
-      },
-      "about": {
-        "summary": "Le dépôt de modèles gratuit de Prusa Research, anciennement PrusaPrinters, avec des concours et des récompenses Prusameters. Ses fichiers fonctionnent sur toutes les imprimantes.",
-        "signIn": "Rien à connecter.",
-        "grab": "Nécessaire uniquement pour vos collections privées et vos « J’aime », que Printables ne montre qu’à vous.",
-        "setup": [
-          "Rien à configurer : collez un lien Printables, ou importez depuis sa page avec Thingport Grab.",
-          "Pour vos collections privées et vos « J’aime », visitez Printables en étant connecté, avec Thingport Grab."
-        ]
-      },
-      "admin": {
-        "description": "Le site de modèles de Prusa : importations, ainsi que collections publiques et privées à synchroniser."
-      },
-      "sync": {
-        "notConnected": "Printables est injoignable pour le moment.",
-        "usernameHint": "Thingport affiche vos collections publiques Printables. Cette information n’est demandée qu’une fois.",
-        "usernamePlaceholder": "@identifiant ou lien du profil",
-        "showing": "Affichage des collections de @{{user}}.",
-        "forgetMessage": "Thingport n’affiche plus vos collections Printables, et Thingport Grab cesse d’envoyer vos collections privées et vos « J’aime », jusqu’à ce que vous indiquiez de nouveau votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles ; celles des collections privées et des « J’aime » sont suspendues jusque-là.",
-        "showingHelp": "Les collections privées et les « J’aime » sont ajoutés une fois que Thingport Grab vous voit connecté sur Printables, car ce site ne les montre qu’à vous."
-      }
-    },
-    "thingiverse": {
-      "connect": {
-        "steps": [
-          "Connectez-vous à thingiverse.com et ouvrez thingiverse.com/apps/create.",
-          "Créez une application de n’importe quel type, par exemple « Desktop app ».",
-          "Copiez le jeton d’application affiché et collez-le ci-dessous."
-        ],
-        "placeholder": "Collez le jeton d’application",
-        "shared": "Ce jeton est partagé par tous les utilisateurs de cette instance Thingport."
-      },
-      "status": {
-        "adminOnly": "Seul un administrateur de cette instance Thingport peut effectuer cette configuration.",
-        "disabledReason": "Thingiverse : l’administrateur n’a pas encore configuré de clé d’API"
-      },
-      "about": {
-        "summary": "L’une des bibliothèques de modèles imprimables en 3D créés par les utilisateurs les plus anciennes et les plus vastes, la plupart gratuits et sous licence libre.",
-        "signIn": "Un seul jeton d’application pour tous, défini par un administrateur.",
-        "grab": "Pratique pour importer depuis les pages de Thingiverse, mais pas nécessaire.",
-        "setup": [
-          "Connectez-vous à thingiverse.com et ouvrez thingiverse.com/apps/create.",
-          "Créez une application d’un type sans URL de redirection, comme Desktop app, et copiez son App Token.",
-          "Un administrateur le colle dans Configuration → Fournisseurs → Thingiverse, ou dans Administration → Fournisseurs."
-        ]
-      },
-      "admin": {
-        "description": "Importations, collections et modèles aimés, via le jeton d’application de cette instance Thingport.",
-        "keyStatus": {
-          "set": "Jeton d’application configuré",
-          "missing": "Aucun jeton d’application : les importations Thingiverse ne fonctionneront pas tant que vous n’en aurez pas configuré un"
-        },
-        "key": {
-          "heading": "Jeton d’application Thingiverse",
-          "helpText": "Créez une application sur thingiverse.com/apps/create (de n’importe quel type, par exemple « Desktop ») et collez le jeton d’application affiché.",
-          "statusConfigured": "Un jeton d’application est actuellement configuré.",
-          "statusNotConfigured": "Aucun jeton d’application n’est encore configuré : les importations Thingiverse échoueront tant qu’un jeton ne sera pas défini.",
-          "tokenLabel": "Jeton d’application",
-          "tokenPlaceholder": "Collez un nouveau jeton pour remplacer le jeton actuel",
-          "tokenHelperConfigured": "Pour des raisons de sécurité, le jeton actuel n’est plus jamais affiché : laissez ce champ vide pour le conserver, ou collez-en un nouveau pour le remplacer.",
-          "save": "Enregistrer",
-          "saving": "Enregistrement…",
-          "clear": "Supprimer le jeton",
-          "saved": "Enregistré.",
-          "cleared": "Jeton d’application supprimé.",
-          "failed": "Échec de l’enregistrement des paramètres Thingiverse."
-        }
-      },
-      "sync": {
-        "notConnected": "Thingiverse n’est pas encore connecté sur cette instance Thingport. Un administrateur peut le connecter dans Configuration > Fournisseurs.",
-        "usernameHint": "Thingport affiche vos collections publiques Thingiverse. Cette information n’est demandée qu’une fois.",
-        "usernamePlaceholder": "Nom d’utilisateur ou lien du profil",
-        "showing": "Affichage des collections publiques de @{{user}}.",
-        "forgetMessage": "Thingport n’affiche plus vos collections Thingiverse tant que vous n’avez pas à nouveau indiqué votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles."
-      }
-    },
-    "myminifactory": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir myminifactory.com en étant connecté, et votre compte sera relié automatiquement.",
-          "Ou manuellement : connectez-vous à myminifactory.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → www.myminifactory.com, copiez la valeur de PHPSESSID et collez-la ci-dessous."
-        ],
-        "placeholder": "Valeur de PHPSESSID, ou l’en-tête Cookie complet"
-      },
-      "status": {
-        "notConnected": "Les modèles gratuits s’importent sans elle. Reliez votre compte pour importer les modèles que vous avez achetés, ainsi que les modèles gratuits qui nécessitent une connexion.",
-        "expired": "La connexion a expiré. Visitez myminifactory.com avec Thingport Grab, ou reconnectez MyMiniFactory dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "MyMiniFactory : l’administrateur n’a pas encore configuré de clé d’API"
-      },
-      "about": {
-        "summary": "Une place de marché sélective de fichiers imprimables en 3D gratuits et payants, surtout connue pour ses figurines de jeux de plateau. Les modèles sont vérifiés avant d’être publiés.",
-        "signIn": "Une clé d’API définie par un administrateur ; votre propre connexion ajoute les modèles que vous avez achetés.",
-        "grab": "Relie votre compte dès que vous visitez myminifactory.com.",
-        "setup": [
-          "Un administrateur crée une application sur myminifactory.com/settings/developer et enregistre sa clé d’API dans Administration → Fournisseurs.",
-          "Pour les modèles achetés, ouvrez myminifactory.com en étant connecté avec Thingport Grab, ou collez votre cookie PHPSESSID dans Configuration → Fournisseurs."
-        ]
-      },
-      "admin": {
-        "description": "Modèles et collections publiques, via la clé d’API de cette instance Thingport ; modèles achetés, via le compte MyMiniFactory de chaque utilisateur.",
-        "keyStatus": {
-          "set": "Clé d’API configurée",
-          "missing": "Aucune clé d’API : les importations MyMiniFactory ne fonctionneront pas tant que vous n’en aurez pas configuré une"
-        },
-        "key": {
-          "heading": "Clé d’API MyMiniFactory",
-          "helpText": "Créez une application sur myminifactory.com/settings/developer/application et collez la clé d’API affichée. Les modèles gratuits se téléchargent sans elle, mais elle est nécessaire pour lire leurs détails et vos collections.",
-          "statusConfigured": "Une clé d’API est actuellement configurée.",
-          "statusNotConfigured": "Aucune clé d’API n’est encore configurée : les importations MyMiniFactory échoueront tant qu’une clé ne sera pas définie.",
-          "tokenLabel": "Clé d’API",
-          "tokenPlaceholder": "Collez une nouvelle clé pour remplacer la clé actuelle",
-          "tokenHelperConfigured": "Pour des raisons de sécurité, la clé actuelle n’est plus jamais affichée : laissez ce champ vide pour la conserver, ou collez-en une nouvelle pour la remplacer.",
-          "save": "Enregistrer",
-          "saving": "Enregistrement…",
-          "clear": "Supprimer la clé",
-          "saved": "Enregistré.",
-          "cleared": "Clé d’API supprimée.",
-          "failed": "Échec de l’enregistrement des paramètres MyMiniFactory."
-        }
-      },
-      "sync": {
-        "notConnected": "MyMiniFactory n’est pas encore connecté sur cette instance Thingport. Un administrateur peut le connecter dans Configuration > Fournisseurs.",
-        "usernameHint": "Thingport affiche vos collections publiques MyMiniFactory. Cette information n’est demandée qu’une fois.",
-        "usernamePlaceholder": "Nom d’utilisateur ou lien du profil",
-        "showing": "Affichage des collections publiques de @{{user}}.",
-        "forgetMessage": "Thingport n’affiche plus vos collections MyMiniFactory tant que vous n’avez pas à nouveau indiqué votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles."
-      }
-    },
-    "snapmaker": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir space.snapmaker.com en étant connecté. Votre compte est relié et la connexion reste à jour, car celle de Snapmaker ne dure qu’un jour.",
-          "Ou manuellement : connectez-vous à space.snapmaker.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → space.snapmaker.com, copiez la valeur de login_access_token et collez-la ci-dessous. Collée à la main, elle reste valable un jour."
-        ],
-        "placeholder": "Valeur de login_access_token, ou l’en-tête Cookie complet",
-        "cn": {
-          "steps": [
-            "Le plus simple : avec Thingport Grab, il suffit d’ouvrir space.snapmaker.cn en étant connecté. Votre compte est relié et la connexion reste à jour, car celle de Snapmaker ne dure qu’un jour.",
-            "Vous avez autorisé Grab sur Snapmaker Space avant qu’il ne connaisse le site chinois ? Autorisez-le aussi sur space.snapmaker.cn et id.snapmaker.cn dans les paramètres des extensions de votre navigateur (accès aux sites).",
-            "Ou manuellement : connectez-vous à space.snapmaker.cn et ouvrez les outils de développement de votre navigateur (F12).",
-            "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → space.snapmaker.cn, copiez la valeur de login_access_token et collez-la ci-dessous. Collée à la main, elle reste valable un jour."
-          ],
-          "placeholder": "Valeur de login_access_token, ou l’en-tête Cookie complet"
-        }
-      },
-      "status": {
-        "notConnected": "Snapmaker ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles, ainsi que vos « J’aime » et favoris.",
-        "expired": "La connexion a expiré. Visitez space.snapmaker.com avec Thingport Grab, ou reconnectez Snapmaker Space dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "Snapmaker Space : connectez votre compte dans Configuration → Fournisseurs",
-        "cn": {
-          "expired": "La connexion au site chinois a expiré. Connectez-vous à space.snapmaker.cn avec Thingport Grab, ou reconnectez le site chinois de Snapmaker Space dans Configuration → Fournisseurs.",
-          "expiredStatus": "Connexion au site chinois expirée"
-        }
-      },
-      "about": {
-        "summary": "La plateforme de modèles de Snapmaker, conçue autour de son imprimante U1. Les modèles mis en avant sont testés à l’impression, avec des profils optimisés pour l’impression multicolore.",
-        "signIn": "Votre propre connexion. Elle dure un jour.",
-        "grab": "Le seul moyen de renouveler la connexion. Sans lui, vous en collez une nouvelle chaque jour.",
-        "setup": [
-          "Installez Thingport Grab, activez-le sur Snapmaker Space et ouvrez space.snapmaker.com en étant connecté (space.snapmaker.cn pour un compte chinois).",
-          "Grab garde ensuite la connexion à jour tant que votre navigateur est ouvert.",
-          "Manuellement : collez le cookie login_access_token dans Configuration → Fournisseurs. Il dure un jour."
-        ]
-      },
-      "admin": {
-        "description": "Modèles avec leurs profils d’impression, ainsi que les « J’aime » et favoris de chaque utilisateur, via son propre compte Snapmaker."
-      },
-      "sync": {
-        "notConnected": "Connectez Snapmaker Space dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et favoris."
-      }
-    },
-    "makeronline": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir makeronline.com en étant connecté. Votre compte est relié et les modèles MakerOnline en attente sont importés, car MakerOnline ne remet ses fichiers qu’à ses propres pages.",
-          "Ou manuellement : connectez-vous à makeronline.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → www.makeronline.com, copiez la valeur de mo_access_token et collez-la ci-dessous. Elle reste valable environ trois mois."
-        ],
-        "placeholder": "Valeur de mo_access_token, ou l’en-tête Cookie complet"
-      },
-      "status": {
-        "notConnected": "Reliez votre compte pour lire vos « J’aime » et collections privées MakerOnline. Ses fichiers passent toujours par Thingport Grab.",
-        "expired": "La connexion a expiré. Visitez makeronline.com avec Thingport Grab, ou reconnectez MakerOnline dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "MakerOnline : connectez votre compte dans Configuration → Fournisseurs"
-      },
-      "about": {
-        "summary": "La plateforme de modèles d’Anycubic : modèles gratuits et payants, concours de créateurs et un outil d’IA qui transforme du texte en 3D.",
-        "signIn": "Aucune pour importer ; votre connexion ajoute vos « J’aime » et vos collections privées.",
-        "grab": "Grab télécharge chaque fichier MakerOnline depuis une page de makeronline.com. Les importations lancées ailleurs l’attendent.",
-        "setup": [
-          "Installez Thingport Grab et activez-le sur MakerOnline.",
-          "Importez depuis la page d’un modèle, ou ouvrez n’importe quelle page makeronline.com pour faire venir les modèles qui attendent Grab.",
-          "Si vous y êtes connecté, Grab relie aussi votre compte pour vos « J’aime » et vos collections privées."
-        ]
-      },
-      "admin": {
-        "description": "Modèles avec leurs profils d’impression, collections et « J’aime » de chaque utilisateur. Les fichiers passent par Thingport Grab : MakerOnline ne les remet qu’à ses propres pages."
-      },
-      "sync": {
-        "notConnected": "Connectez MakerOnline dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et collections."
+        "notConnected": "Connectez CGTrader dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos modèles aimés et votre liste de souhaits."
       }
     },
     "crealitycloud": {
@@ -8105,69 +7899,6 @@
       },
       "sync": {
         "notConnected": "Connectez Creality Cloud dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et collections."
-      }
-    },
-    "nexprint": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir nexprint.com en étant connecté. Votre compte est relié et le reste au fil de vos visites.",
-          "Ou manuellement : connectez-vous à nexprint.com, ouvrez les outils de développement de votre navigateur (F12) et rechargez la page.",
-          "Sous Réseau, choisissez n’importe quelle requête vers nexprint.com/gateway, copiez son en-tête de requête Authorization (ou le cookie auth_token) et collez-le ci-dessous."
-        ],
-        "placeholder": "Le cookie auth_token, ou l’en-tête Authorization"
-      },
-      "status": {
-        "notConnected": "NexPrint ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles.",
-        "expired": "La connexion a expiré. Connectez-vous à nexprint.com avec Thingport Grab, ou reconnectez NexPrint dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "NexPrint : connectez votre compte dans Configuration → Fournisseurs"
-      },
-      "about": {
-        "summary": "La plateforme de modèles ouverte d’Elegoo, lancée en 2025. Elle mêle la bibliothèque d’Elegoo et des créations de la communauté, et fonctionne avec Elegoo Slicer et OrcaSlicer.",
-        "signIn": "Votre propre connexion, que le site renouvelle au fil de son utilisation.",
-        "grab": "Envoie la connexion renouvelée lorsque vous visitez nexprint.com.",
-        "setup": [
-          "Installez Thingport Grab, activez-le sur NexPrint et ouvrez nexprint.com en étant connecté.",
-          "Manuellement : copiez l’en-tête Authorization d’une requête vers nexprint.com/gateway et collez-le dans Configuration → Fournisseurs."
-        ]
-      },
-      "admin": {
-        "description": "Modèles avec leurs profils d’impression, et collections, via le propre compte NexPrint de chaque utilisateur."
-      },
-      "sync": {
-        "notConnected": "Connectez NexPrint dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos collections."
-      }
-    },
-    "thangs": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir thangs.com en étant connecté. Votre compte est relié, et Thingport le garde connecté pendant environ un an.",
-          "Ou manuellement : connectez-vous à thangs.com, ouvrez les outils de développement de votre navigateur (F12) et rechargez la page.",
-          "Sous Réseau, choisissez n’importe quelle requête vers thangs.com/api, copiez son en-tête de requête Cookie (il contient les deux jetons) et collez-le ci-dessous."
-        ],
-        "placeholder": "Le cookie accessToken ou refreshToken, ou l’en-tête Cookie complet"
-      },
-      "status": {
-        "notConnected": "Thangs ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles.",
-        "expired": "La connexion a expiré. Connectez-vous à thangs.com avec Thingport Grab, ou reconnectez Thangs dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "Thangs : connectez votre compte dans Configuration → Fournisseurs"
-      },
-      "about": {
-        "summary": "Un moteur de recherche de modèles 3D de Physna qui trouve les modèles par leur forme comme par leur nom, avec une place de marché et des abonnements de créateurs.",
-        "signIn": "Votre propre connexion ; Thingport la renouvelle pendant environ un an.",
-        "grab": "Relie votre compte en une seule visite sur thangs.com.",
-        "setup": [
-          "Installez Thingport Grab, activez-le sur Thangs et ouvrez thangs.com en étant connecté.",
-          "Manuellement : copiez l’en-tête Cookie d’une requête vers thangs.com/api et collez-le dans Configuration → Fournisseurs.",
-          "Les comptes gratuits téléchargent un nombre limité de modèles par jour."
-        ]
-      },
-      "admin": {
-        "description": "Modèles gratuits et achetés, « J’aime » et collections, via le propre compte Thangs de chaque utilisateur."
-      },
-      "sync": {
-        "notConnected": "Connectez Thangs dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et collections."
       }
     },
     "cults3d": {
@@ -8250,66 +7981,86 @@
         "notConnected": "Connectez eufyMake dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos « J’aime » ici."
       }
     },
-    "pinshape": {
+    "fab365": {
       "connect": {
         "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir pinshape.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
-          "Ou manuellement : connectez-vous à pinshape.com en cochant « Remember Me », pour que la connexion dure un an, et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → pinshape.com, copiez la valeur de remember_token et collez-la ci-dessous. L’en-tête Cookie d’une requête à pinshape.com faite en étant connecté convient aussi."
+          "Le plus simple : avec Thingport Grab, ouvrez simplement fab365.net en étant connecté. Il relie votre compte et envoie une nouvelle connexion dès qu'elle change là-bas.",
+          "Ou à la main : connectez-vous sur fab365.net et ouvrez les outils de développement du navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Stockage local → fab365.net, copiez les valeurs d'accessToken et de refreshToken et collez-les ci-dessous, chacune sur sa propre ligne après son nom (accessToken: … et refreshToken: …). Avec le refreshToken, Thingport renouvelle la connexion lui-même ; un accessToken seul cesse de fonctionner au bout d'environ 100 minutes et doit être recollé."
         ],
-        "placeholder": "Le cookie remember_token, ou l’en-tête Cookie d’une requête faite en étant connecté"
+        "placeholder": "accessToken: … et refreshToken: …, chacun sur sa ligne"
       },
       "status": {
-        "notConnected": "Pinshape ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles ; les collections et les « J’aime » se lisent sans lui.",
-        "expired": "La connexion a expiré. Connectez-vous à pinshape.com avec Thingport Grab, ou reconnectez Pinshape dans Configuration → Fournisseurs.",
+        "notConnected": "Fab365 ne donne ses fichiers qu'aux membres connectés, modèles gratuits compris. Connectez votre compte pour importer ceux que vous possédez et voir vos favoris.",
+        "expired": "Connexion expirée. Connectez-vous sur fab365.net avec Thingport Grab, ou reconnectez Fab365 dans Configuration → Fournisseurs.",
         "expiredStatus": "Connexion expirée",
-        "disabledReason": "Pinshape : connectez votre compte dans Configuration → Fournisseurs"
+        "disabledReason": "Fab365 : connectez votre compte dans Configuration → Fournisseurs"
       },
       "about": {
-        "summary": "Un site de modèles communautaire de longue date, désormais géré par MatterHackers : des modèles gratuits, et des collections que chacun peut suivre.",
-        "signIn": "Votre propre connexion, pour les fichiers ; les collections et les « J’aime » se lisent sans elle.",
-        "grab": "Envoie votre connexion lorsque vous visitez pinshape.com.",
+        "summary": "Une place de marché de modèles sud-coréenne réputée pour ses impressions soigneusement conçues — fusées SpaceX, robots pliables, vaisseaux Star Wars — la plupart pensées pour s'imprimer sans supports.",
+        "signIn": "Votre propre connexion, pour les fichiers et vos favoris ; les pages des modèles se lisent sans elle.",
+        "grab": "Envoie votre connexion quand vous visitez fab365.net, pour que Thingport puisse télécharger les fichiers et lire vos favoris.",
         "setup": [
-          "Installez Thingport Grab, activez-le sur Pinshape et ouvrez pinshape.com en étant connecté.",
-          "Manuellement : copiez le cookie remember_token d’un onglet pinshape.com connecté et collez-le dans Configuration → Fournisseurs."
+          "Installez Thingport Grab, activez-le sur Fab365 et ouvrez fab365.net en étant connecté.",
+          "À la main : copiez les valeurs d'accessToken et de refreshToken depuis le stockage local d'un onglet fab365.net connecté et collez-les dans Configuration → Fournisseurs, chacune sur sa ligne après son nom."
         ]
       },
       "admin": {
-        "description": "Les modèles, et les collections et « J’aime » de chacun. Les listes se lisent sans connexion ; les fichiers demandent celle de l’utilisateur."
+        "description": "Modèles et vos favoris. Les pages des modèles se lisent sans connexion ; les fichiers demandent celle de chaque utilisateur. Les modèles gratuits et ceux que vous possédez s'importent ; un modèle payant ou à ticket que vous n'avez pas reste à acheter ou à échanger d'abord sur Fab365."
       },
       "sync": {
-        "notConnected": "Connectez Pinshape dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos « J’aime » et collections ici."
+        "notConnected": "Connectez Fab365 dans Configuration > Fournisseurs, ou visitez-le en étant connecté avec Thingport Grab, pour voir vos favoris ici."
       }
     },
-    "toymakr3d": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir toymakr3d.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
-          "Ou manuellement : connectez-vous à toymakr3d.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Dans l’onglet Réseau, rechargez la page, cliquez sur n’importe quelle requête vers toymakr3d.com, copiez son en-tête Cookie et collez-le ci-dessous."
-        ],
-        "placeholder": "L’en-tête Cookie d’une requête à toymakr3d.com faite en étant connecté"
-      },
+    "forgejo": {
       "status": {
-        "notConnected": "Toymakr3D ne remet ses fichiers qu’aux utilisateurs connectés, modèles gratuits compris. Reliez votre compte pour les importer et pour lire vos produits aimés.",
-        "expired": "La connexion a expiré. Connectez-vous à toymakr3d.com avec Thingport Grab, ou reconnectez Toymakr3D dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "Toymakr3D : connectez votre compte dans Configuration → Fournisseurs"
+        "alwaysConnected": "Forgejo se connecte tout seul : les dépôts publics ne demandent ni compte ni clé."
       },
       "about": {
-        "summary": "Le site d’un seul créateur, consacré aux robots et mechas articulés, la plupart gratuits : Transformers, Megazords, Gundams et compagnie.",
-        "signIn": "Votre propre connexion, pour les fichiers et vos « J’aime ».",
-        "grab": "Envoie votre connexion lorsque vous visitez toymakr3d.com.",
+        "summary": "Une forge Git communautaire, entretenue par l'association à but non lucratif Codeberg e.V., sur des milliers de serveurs — Codeberg étant la plus connue.",
+        "signIn": "Rien à connecter : les dépôts publics s'importent sans compte.",
+        "grab": "Importe directement depuis une page de dépôt sur Codeberg ; les instances auto-hébergées s'importent côté serveur et n'en ont jamais besoin.",
         "setup": [
-          "Installez Thingport Grab, activez-le sur Toymakr3D et ouvrez toymakr3d.com en étant connecté.",
-          "Manuellement : copiez l’en-tête Cookie d’une requête à toymakr3d.com faite en étant connecté et collez-le dans Configuration → Fournisseurs."
+          "Rien à configurer : collez un lien vers un dépôt — le dépôt entier, un dossier ou un fichier — sur Codeberg ou sur une instance auto-hébergée qu'un administrateur a listée.",
+          "Un lien peut viser une branche, une étiquette ou un commit ; l'import reste épinglé à cette révision."
         ]
       },
       "admin": {
-        "description": "Les modèles et les produits aimés de chaque utilisateur. Les deux demandent la connexion de l’utilisateur ; seules les pages des modèles se lisent sans elle."
+        "description": "Dépôts, dossiers et fichiers d'instances Forgejo : Codeberg d'origine, les auto-hébergées via THINGPORT_FORGEJO_HOSTS."
       },
       "sync": {
-        "notConnected": "Connectez Toymakr3D dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos produits aimés."
+        "notConnected": "La forge est injoignable pour le moment."
+      }
+    },
+    "grabcad": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir grabcad.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que la vôtre y change.",
+          "Ou manuellement : connectez-vous à grabcad.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → grabcad.com, copiez la valeur de _grabcad_session et collez-la ci-dessous. L’en-tête Cookie d’une requête à grabcad.com faite en étant connecté convient aussi."
+        ],
+        "placeholder": "Le cookie _grabcad_session, ou l’en-tête Cookie d’une requête faite en étant connecté"
+      },
+      "status": {
+        "notConnected": "GrabCAD ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles ; les « J’aime » de chacun se lisent sans lui.",
+        "expired": "La connexion a expiré. Connectez-vous à grabcad.com avec Thingport Grab, ou reconnectez GrabCAD dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "GrabCAD : connectez votre compte dans Configuration → Fournisseurs"
+      },
+      "about": {
+        "summary": "La communauté d’ingénieurs de Stratasys : une bibliothèque gratuite de millions de modèles CAO, des pièces de machines aux assemblages complets, surtout en STEP.",
+        "signIn": "Votre propre connexion, pour les fichiers ; les « J’aime » de chacun se lisent sans elle.",
+        "grab": "Envoie votre connexion lorsque vous visitez grabcad.com. Elle dure deux jours après sa dernière utilisation sur le site : une visite de temps en temps suffit à la garder.",
+        "setup": [
+          "Installez Thingport Grab, activez-le sur GrabCAD et ouvrez grabcad.com en étant connecté.",
+          "Manuellement : copiez le cookie _grabcad_session d’un onglet grabcad.com connecté et collez-le dans Configuration → Fournisseurs."
+        ]
+      },
+      "admin": {
+        "description": "Les modèles, et les « J’aime » de chacun. Les « J’aime » se lisent sans connexion ; les fichiers demandent celle de l’utilisateur. Thingport importe leurs fichiers STEP, STL, 3MF et OBJ, pas les formats propres aux logiciels de CAO."
+      },
+      "sync": {
+        "notConnected": "Connectez GrabCAD dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos « J’aime » ici."
       }
     },
     "makerables": {
@@ -8343,68 +8094,68 @@
         "notConnected": "Connectez Makerables dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos projets enregistrés."
       }
     },
-    "cgtrader": {
+    "makeronline": {
       "connect": {
         "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir cgtrader.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois qu’elle change là-bas.",
-          "Ou manuellement : connectez-vous à cgtrader.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Dans l’onglet Réseau, rechargez la page, cliquez sur n’importe quelle requête vers cgtrader.com, copiez son en-tête Cookie et collez-le ci-dessous."
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir makeronline.com en étant connecté. Votre compte est relié et les modèles MakerOnline en attente sont importés, car MakerOnline ne remet ses fichiers qu’à ses propres pages.",
+          "Ou manuellement : connectez-vous à makeronline.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → www.makeronline.com, copiez la valeur de mo_access_token et collez-la ci-dessous. Elle reste valable environ trois mois."
         ],
-        "placeholder": "L’en-tête Cookie d’une requête à cgtrader.com faite en étant connecté"
+        "placeholder": "Valeur de mo_access_token, ou l’en-tête Cookie complet"
       },
       "status": {
-        "notConnected": "CGTrader ne remet ses fichiers qu’aux utilisateurs connectés, modèles gratuits compris. Reliez votre compte pour les importer et pour lire vos modèles aimés et votre liste de souhaits.",
-        "expired": "La connexion a expiré. Connectez-vous à cgtrader.com avec Thingport Grab, ou reconnectez CGTrader dans Configuration → Fournisseurs.",
+        "notConnected": "Reliez votre compte pour lire vos « J’aime » et collections privées MakerOnline. Ses fichiers passent toujours par Thingport Grab.",
+        "expired": "La connexion a expiré. Visitez makeronline.com avec Thingport Grab, ou reconnectez MakerOnline dans Configuration → Fournisseurs.",
         "expiredStatus": "Connexion expirée",
-        "disabledReason": "CGTrader : connectez votre compte dans Configuration → Fournisseurs"
+        "disabledReason": "MakerOnline : connectez votre compte dans Configuration → Fournisseurs"
       },
       "about": {
-        "summary": "Une place de marché fondée à Vilnius, riche de plus de trois millions de modèles 3D : ressources pour le jeu et le cinéma, rendus et un vaste catalogue d’impression 3D, dont beaucoup gratuits.",
-        "signIn": "Votre propre connexion, pour les fichiers, vos « J’aime » et votre liste de souhaits.",
-        "grab": "Envoie votre connexion lorsque vous visitez cgtrader.com, avec le jeton que votre navigateur a obtenu en passant son contrôle anti-robots.",
-        "flaresolverr": "Obtient pour Thingport son propre jeton du contrôle anti-robots, pour que les téléchargements n’attendent pas celui de Grab.",
+        "summary": "La plateforme de modèles d’Anycubic : modèles gratuits et payants, concours de créateurs et un outil d’IA qui transforme du texte en 3D.",
+        "signIn": "Aucune pour importer ; votre connexion ajoute vos « J’aime » et vos collections privées.",
+        "grab": "Grab télécharge chaque fichier MakerOnline depuis une page de makeronline.com. Les importations lancées ailleurs l’attendent.",
         "setup": [
-          "Installez Thingport Grab, activez-le sur CGTrader et ouvrez cgtrader.com en étant connecté.",
-          "Manuellement : copiez l’en-tête Cookie d’une requête à cgtrader.com faite en étant connecté et collez-le dans Configuration → Fournisseurs.",
-          "Ses téléchargements sont derrière le contrôle anti-robots d’AWS : configurez FlareSolverr, ou laissez Grab transmettre le jeton de votre navigateur."
+          "Installez Thingport Grab et activez-le sur MakerOnline.",
+          "Importez depuis la page d’un modèle, ou ouvrez n’importe quelle page makeronline.com pour faire venir les modèles qui attendent Grab.",
+          "Si vous y êtes connecté, Grab relie aussi votre compte pour vos « J’aime » et vos collections privées."
         ]
       },
       "admin": {
-        "description": "Les modèles, et les modèles aimés et la liste de souhaits de chaque utilisateur. Tout demande la connexion de l’utilisateur, et les téléchargements aussi un jeton du contrôle anti-robots venant de Grab ou de FlareSolverr ; seules les pages des modèles se lisent sans elle."
+        "description": "Modèles avec leurs profils d’impression, collections et « J’aime » de chaque utilisateur. Les fichiers passent par Thingport Grab : MakerOnline ne les remet qu’à ses propres pages."
       },
       "sync": {
-        "notConnected": "Connectez CGTrader dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos modèles aimés et votre liste de souhaits."
+        "notConnected": "Connectez MakerOnline dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et collections."
       }
     },
-    "grabcad": {
+    "makerworld": {
       "connect": {
         "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir grabcad.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que la vôtre y change.",
-          "Ou manuellement : connectez-vous à grabcad.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → grabcad.com, copiez la valeur de _grabcad_session et collez-la ci-dessous. L’en-tête Cookie d’une requête à grabcad.com faite en étant connecté convient aussi."
+          "Connectez-vous à makerworld.com dans votre navigateur.",
+          "Ouvrez les outils de développement (F12 ou ⌥⌘I) et allez dans l’onglet Réseau.",
+          "Rechargez la page et sélectionnez n’importe quelle requête vers makerworld.com.",
+          "Sous Request Headers (en-têtes de requête), copiez la valeur complète de l’en-tête Cookie et collez-la ci-dessous."
         ],
-        "placeholder": "Le cookie _grabcad_session, ou l’en-tête Cookie d’une requête faite en étant connecté"
+        "placeholder": "exemple : mw_session=...; mw_token=...;"
       },
       "status": {
-        "notConnected": "GrabCAD ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles ; les « J’aime » de chacun se lisent sans lui.",
-        "expired": "La connexion a expiré. Connectez-vous à grabcad.com avec Thingport Grab, ou reconnectez GrabCAD dans Configuration → Fournisseurs.",
+        "expired": "La connexion a expiré. Reconnectez MakerWorld avec un cookie récent dans Configuration → Fournisseurs.",
         "expiredStatus": "Connexion expirée",
-        "disabledReason": "GrabCAD : connectez votre compte dans Configuration → Fournisseurs"
+        "disabledReason": "MakerWorld : non connecté"
       },
       "about": {
-        "summary": "La communauté d’ingénieurs de Stratasys : une bibliothèque gratuite de millions de modèles CAO, des pièces de machines aux assemblages complets, surtout en STEP.",
-        "signIn": "Votre propre connexion, pour les fichiers ; les « J’aime » de chacun se lisent sans elle.",
-        "grab": "Envoie votre connexion lorsque vous visitez grabcad.com. Elle dure deux jours après sa dernière utilisation sur le site : une visite de temps en temps suffit à la garder.",
+        "summary": "La plateforme de Bambu Lab pour partager des modèles imprimables en 3D, dont beaucoup avec des profils d’impression optimisés. Ouverte à toutes les imprimantes, avec les outils MakerLab pour personnaliser les modèles.",
+        "signIn": "Votre propre cookie de session MakerWorld.",
+        "grab": "Lit le cookie pour vous, et importe des collections entières sans se heurter aux limites de fréquence de MakerWorld.",
         "setup": [
-          "Installez Thingport Grab, activez-le sur GrabCAD et ouvrez grabcad.com en étant connecté.",
-          "Manuellement : copiez le cookie _grabcad_session d’un onglet grabcad.com connecté et collez-le dans Configuration → Fournisseurs."
+          "Installez Thingport Grab et importez une fois depuis une page MakerWorld en étant connecté : MakerWorld est alors relié pour vous.",
+          "Ou manuellement : copiez le cookie token depuis les outils de développement de votre navigateur (Application → Cookies → makerworld.com).",
+          "Faites un clic droit sur MakerWorld dans Configuration → Fournisseurs, choisissez Connecter et collez-le."
         ]
       },
       "admin": {
-        "description": "Les modèles, et les « J’aime » de chacun. Les « J’aime » se lisent sans connexion ; les fichiers demandent celle de l’utilisateur. Thingport importe leurs fichiers STEP, STL, 3MF et OBJ, pas les formats propres aux logiciels de CAO."
+        "description": "Le site de modèles de Bambu Lab : importations avec profils d’impression, et collections à synchroniser."
       },
       "sync": {
-        "notConnected": "Connectez GrabCAD dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos « J’aime » ici."
+        "notConnected": "Connectez MakerWorld dans Configuration > Fournisseurs pour voir ici vos collections. Son cookie indique à Thingport qui vous êtes sur ce site."
       }
     },
     "meshy": {
@@ -8449,6 +8200,91 @@
         "notConnected": "Connectez Meshy dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos générations et vos collections."
       }
     },
+    "myminifactory": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir myminifactory.com en étant connecté, et votre compte sera relié automatiquement.",
+          "Ou manuellement : connectez-vous à myminifactory.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → www.myminifactory.com, copiez la valeur de PHPSESSID et collez-la ci-dessous."
+        ],
+        "placeholder": "Valeur de PHPSESSID, ou l’en-tête Cookie complet"
+      },
+      "status": {
+        "notConnected": "Les modèles gratuits s’importent sans elle. Reliez votre compte pour importer les modèles que vous avez achetés, ainsi que les modèles gratuits qui nécessitent une connexion.",
+        "expired": "La connexion a expiré. Visitez myminifactory.com avec Thingport Grab, ou reconnectez MyMiniFactory dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "MyMiniFactory : l’administrateur n’a pas encore configuré de clé d’API"
+      },
+      "about": {
+        "summary": "Une place de marché sélective de fichiers imprimables en 3D gratuits et payants, surtout connue pour ses figurines de jeux de plateau. Les modèles sont vérifiés avant d’être publiés.",
+        "signIn": "Une clé d’API définie par un administrateur ; votre propre connexion ajoute les modèles que vous avez achetés.",
+        "grab": "Relie votre compte dès que vous visitez myminifactory.com.",
+        "setup": [
+          "Un administrateur crée une application sur myminifactory.com/settings/developer et enregistre sa clé d’API dans Administration → Fournisseurs.",
+          "Pour les modèles achetés, ouvrez myminifactory.com en étant connecté avec Thingport Grab, ou collez votre cookie PHPSESSID dans Configuration → Fournisseurs."
+        ]
+      },
+      "admin": {
+        "description": "Modèles et collections publiques, via la clé d’API de cette instance Thingport ; modèles achetés, via le compte MyMiniFactory de chaque utilisateur.",
+        "keyStatus": {
+          "set": "Clé d’API configurée",
+          "missing": "Aucune clé d’API : les importations MyMiniFactory ne fonctionneront pas tant que vous n’en aurez pas configuré une"
+        },
+        "key": {
+          "heading": "Clé d’API MyMiniFactory",
+          "helpText": "Créez une application sur myminifactory.com/settings/developer/application et collez la clé d’API affichée. Les modèles gratuits se téléchargent sans elle, mais elle est nécessaire pour lire leurs détails et vos collections.",
+          "statusConfigured": "Une clé d’API est actuellement configurée.",
+          "statusNotConfigured": "Aucune clé d’API n’est encore configurée : les importations MyMiniFactory échoueront tant qu’une clé ne sera pas définie.",
+          "tokenLabel": "Clé d’API",
+          "tokenPlaceholder": "Collez une nouvelle clé pour remplacer la clé actuelle",
+          "tokenHelperConfigured": "Pour des raisons de sécurité, la clé actuelle n’est plus jamais affichée : laissez ce champ vide pour la conserver, ou collez-en une nouvelle pour la remplacer.",
+          "save": "Enregistrer",
+          "saving": "Enregistrement…",
+          "clear": "Supprimer la clé",
+          "saved": "Enregistré.",
+          "cleared": "Clé d’API supprimée.",
+          "failed": "Échec de l’enregistrement des paramètres MyMiniFactory."
+        }
+      },
+      "sync": {
+        "notConnected": "MyMiniFactory n’est pas encore connecté sur cette instance Thingport. Un administrateur peut le connecter dans Configuration > Fournisseurs.",
+        "usernameHint": "Thingport affiche vos collections publiques MyMiniFactory. Cette information n’est demandée qu’une fois.",
+        "usernamePlaceholder": "Nom d’utilisateur ou lien du profil",
+        "showing": "Affichage des collections publiques de @{{user}}.",
+        "forgetMessage": "Thingport n’affiche plus vos collections MyMiniFactory tant que vous n’avez pas à nouveau indiqué votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles."
+      }
+    },
+    "nexprint": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir nexprint.com en étant connecté. Votre compte est relié et le reste au fil de vos visites.",
+          "Ou manuellement : connectez-vous à nexprint.com, ouvrez les outils de développement de votre navigateur (F12) et rechargez la page.",
+          "Sous Réseau, choisissez n’importe quelle requête vers nexprint.com/gateway, copiez son en-tête de requête Authorization (ou le cookie auth_token) et collez-le ci-dessous."
+        ],
+        "placeholder": "Le cookie auth_token, ou l’en-tête Authorization"
+      },
+      "status": {
+        "notConnected": "NexPrint ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles.",
+        "expired": "La connexion a expiré. Connectez-vous à nexprint.com avec Thingport Grab, ou reconnectez NexPrint dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "NexPrint : connectez votre compte dans Configuration → Fournisseurs"
+      },
+      "about": {
+        "summary": "La plateforme de modèles ouverte d’Elegoo, lancée en 2025. Elle mêle la bibliothèque d’Elegoo et des créations de la communauté, et fonctionne avec Elegoo Slicer et OrcaSlicer.",
+        "signIn": "Votre propre connexion, que le site renouvelle au fil de son utilisation.",
+        "grab": "Envoie la connexion renouvelée lorsque vous visitez nexprint.com.",
+        "setup": [
+          "Installez Thingport Grab, activez-le sur NexPrint et ouvrez nexprint.com en étant connecté.",
+          "Manuellement : copiez l’en-tête Authorization d’une requête vers nexprint.com/gateway et collez-le dans Configuration → Fournisseurs."
+        ]
+      },
+      "admin": {
+        "description": "Modèles avec leurs profils d’impression, et collections, via le propre compte NexPrint de chaque utilisateur."
+      },
+      "sync": {
+        "notConnected": "Connectez NexPrint dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos collections."
+      }
+    },
     "owlcad": {
       "status": {
         "alwaysConnected": "OwlCAD est connecté par défaut : il ne demande ni compte ni clé."
@@ -8467,6 +8303,37 @@
       },
       "sync": {
         "notConnected": "OwlCAD est injoignable pour le moment."
+      }
+    },
+    "pinshape": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir pinshape.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
+          "Ou manuellement : connectez-vous à pinshape.com en cochant « Remember Me », pour que la connexion dure un an, et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → pinshape.com, copiez la valeur de remember_token et collez-la ci-dessous. L’en-tête Cookie d’une requête à pinshape.com faite en étant connecté convient aussi."
+        ],
+        "placeholder": "Le cookie remember_token, ou l’en-tête Cookie d’une requête faite en étant connecté"
+      },
+      "status": {
+        "notConnected": "Pinshape ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles ; les collections et les « J’aime » se lisent sans lui.",
+        "expired": "La connexion a expiré. Connectez-vous à pinshape.com avec Thingport Grab, ou reconnectez Pinshape dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "Pinshape : connectez votre compte dans Configuration → Fournisseurs"
+      },
+      "about": {
+        "summary": "Un site de modèles communautaire de longue date, désormais géré par MatterHackers : des modèles gratuits, et des collections que chacun peut suivre.",
+        "signIn": "Votre propre connexion, pour les fichiers ; les collections et les « J’aime » se lisent sans elle.",
+        "grab": "Envoie votre connexion lorsque vous visitez pinshape.com.",
+        "setup": [
+          "Installez Thingport Grab, activez-le sur Pinshape et ouvrez pinshape.com en étant connecté.",
+          "Manuellement : copiez le cookie remember_token d’un onglet pinshape.com connecté et collez-le dans Configuration → Fournisseurs."
+        ]
+      },
+      "admin": {
+        "description": "Les modèles, et les collections et « J’aime » de chacun. Les listes se lisent sans connexion ; les fichiers demandent celle de l’utilisateur."
+      },
+      "sync": {
+        "notConnected": "Connectez Pinshape dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos « J’aime » et collections ici."
       }
     },
     "pixup3d": {
@@ -8506,35 +8373,191 @@
         }
       }
     },
-    "fab365": {
-      "connect": {
-        "steps": [
-          "Le plus simple : avec Thingport Grab, ouvrez simplement fab365.net en étant connecté. Il relie votre compte et envoie une nouvelle connexion dès qu'elle change là-bas.",
-          "Ou à la main : connectez-vous sur fab365.net et ouvrez les outils de développement du navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Stockage local → fab365.net, copiez les valeurs d'accessToken et de refreshToken et collez-les ci-dessous, chacune sur sa propre ligne après son nom (accessToken: … et refreshToken: …). Avec le refreshToken, Thingport renouvelle la connexion lui-même ; un accessToken seul cesse de fonctionner au bout d'environ 100 minutes et doit être recollé."
-        ],
-        "placeholder": "accessToken: … et refreshToken: …, chacun sur sa ligne"
-      },
+    "printables": {
       "status": {
-        "notConnected": "Fab365 ne donne ses fichiers qu'aux membres connectés, modèles gratuits compris. Connectez votre compte pour importer ceux que vous possédez et voir vos favoris.",
-        "expired": "Connexion expirée. Connectez-vous sur fab365.net avec Thingport Grab, ou reconnectez Fab365 dans Configuration → Fournisseurs.",
-        "expiredStatus": "Connexion expirée",
-        "disabledReason": "Fab365 : connectez votre compte dans Configuration → Fournisseurs"
+        "alwaysConnected": "Printables est connecté par défaut : il ne nécessite ni compte ni clé."
       },
       "about": {
-        "summary": "Une place de marché de modèles sud-coréenne réputée pour ses impressions soigneusement conçues — fusées SpaceX, robots pliables, vaisseaux Star Wars — la plupart pensées pour s'imprimer sans supports.",
-        "signIn": "Votre propre connexion, pour les fichiers et vos favoris ; les pages des modèles se lisent sans elle.",
-        "grab": "Envoie votre connexion quand vous visitez fab365.net, pour que Thingport puisse télécharger les fichiers et lire vos favoris.",
+        "summary": "Le dépôt de modèles gratuit de Prusa Research, anciennement PrusaPrinters, avec des concours et des récompenses Prusameters. Ses fichiers fonctionnent sur toutes les imprimantes.",
+        "signIn": "Rien à connecter.",
+        "grab": "Nécessaire uniquement pour vos collections privées et vos « J’aime », que Printables ne montre qu’à vous.",
         "setup": [
-          "Installez Thingport Grab, activez-le sur Fab365 et ouvrez fab365.net en étant connecté.",
-          "À la main : copiez les valeurs d'accessToken et de refreshToken depuis le stockage local d'un onglet fab365.net connecté et collez-les dans Configuration → Fournisseurs, chacune sur sa ligne après son nom."
+          "Rien à configurer : collez un lien Printables, ou importez depuis sa page avec Thingport Grab.",
+          "Pour vos collections privées et vos « J’aime », visitez Printables en étant connecté, avec Thingport Grab."
         ]
       },
       "admin": {
-        "description": "Modèles et vos favoris. Les pages des modèles se lisent sans connexion ; les fichiers demandent celle de chaque utilisateur. Les modèles gratuits et ceux que vous possédez s'importent ; un modèle payant ou à ticket que vous n'avez pas reste à acheter ou à échanger d'abord sur Fab365."
+        "description": "Le site de modèles de Prusa : importations, ainsi que collections publiques et privées à synchroniser."
       },
       "sync": {
-        "notConnected": "Connectez Fab365 dans Configuration > Fournisseurs, ou visitez-le en étant connecté avec Thingport Grab, pour voir vos favoris ici."
+        "notConnected": "Printables est injoignable pour le moment.",
+        "usernameHint": "Thingport affiche vos collections publiques Printables. Cette information n’est demandée qu’une fois.",
+        "usernamePlaceholder": "@identifiant ou lien du profil",
+        "showing": "Affichage des collections de @{{user}}.",
+        "forgetMessage": "Thingport n’affiche plus vos collections Printables, et Thingport Grab cesse d’envoyer vos collections privées et vos « J’aime », jusqu’à ce que vous indiquiez de nouveau votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles ; celles des collections privées et des « J’aime » sont suspendues jusque-là.",
+        "showingHelp": "Les collections privées et les « J’aime » sont ajoutés une fois que Thingport Grab vous voit connecté sur Printables, car ce site ne les montre qu’à vous."
+      }
+    },
+    "qidimaker": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir www.qidimaker.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
+          "Ou manuellement : connectez-vous à www.qidimaker.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → https://www.qidimaker.com, copiez la valeur du cookie token et collez-la ci-dessous."
+        ],
+        "placeholder": "La valeur du cookie token"
+      },
+      "status": {
+        "notConnected": "Reliez votre compte pour lire vos « J’aime » et vos collections privées QIDI Maker. Ses modèles et les collections publiques de chacun s’importent sans lui.",
+        "expired": "La connexion a expiré. Connectez-vous à www.qidimaker.com avec Thingport Grab, ou reconnectez QIDI Maker dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "QIDI Maker : connectez votre compte dans Configuration → Fournisseurs"
+      },
+      "about": {
+        "summary": "La communauté de modèles de QIDI Tech pour ses imprimantes X-Plus, X-Max et Q, avec des profils d’impression faits dans QIDI Studio.",
+        "signIn": "Aucune pour importer ; votre connexion ajoute vos collections et vos « J’aime ».",
+        "grab": "Envoie votre connexion lorsque vous visitez www.qidimaker.com.",
+        "setup": [
+          "Importez n’importe quel lien de modèle ; aucune connexion n’est nécessaire.",
+          "Pour vos collections et vos « J’aime » : installez Thingport Grab, activez-le sur QIDI Maker et ouvrez www.qidimaker.com en étant connecté."
+        ]
+      },
+      "admin": {
+        "description": "Les modèles avec leurs profils d’impression, les collections (celles de chaque utilisateur et les collections publiques de chacun) et les « J’aime » de chaque utilisateur. Les modèles et les collections publiques s’importent sans connexion ; les « J’aime » et les collections privées demandent celle de l’utilisateur."
+      },
+      "sync": {
+        "notConnected": "Connectez QIDI Maker dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos collections et vos « J’aime » ici."
+      }
+    },
+    "snapmaker": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir space.snapmaker.com en étant connecté. Votre compte est relié et la connexion reste à jour, car celle de Snapmaker ne dure qu’un jour.",
+          "Ou manuellement : connectez-vous à space.snapmaker.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → space.snapmaker.com, copiez la valeur de login_access_token et collez-la ci-dessous. Collée à la main, elle reste valable un jour."
+        ],
+        "placeholder": "Valeur de login_access_token, ou l’en-tête Cookie complet",
+        "cn": {
+          "steps": [
+            "Le plus simple : avec Thingport Grab, il suffit d’ouvrir space.snapmaker.cn en étant connecté. Votre compte est relié et la connexion reste à jour, car celle de Snapmaker ne dure qu’un jour.",
+            "Vous avez autorisé Grab sur Snapmaker Space avant qu’il ne connaisse le site chinois ? Autorisez-le aussi sur space.snapmaker.cn et id.snapmaker.cn dans les paramètres des extensions de votre navigateur (accès aux sites).",
+            "Ou manuellement : connectez-vous à space.snapmaker.cn et ouvrez les outils de développement de votre navigateur (F12).",
+            "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → space.snapmaker.cn, copiez la valeur de login_access_token et collez-la ci-dessous. Collée à la main, elle reste valable un jour."
+          ],
+          "placeholder": "Valeur de login_access_token, ou l’en-tête Cookie complet"
+        }
+      },
+      "status": {
+        "notConnected": "Snapmaker ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles, ainsi que vos « J’aime » et favoris.",
+        "expired": "La connexion a expiré. Visitez space.snapmaker.com avec Thingport Grab, ou reconnectez Snapmaker Space dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "Snapmaker Space : connectez votre compte dans Configuration → Fournisseurs",
+        "cn": {
+          "expired": "La connexion au site chinois a expiré. Connectez-vous à space.snapmaker.cn avec Thingport Grab, ou reconnectez le site chinois de Snapmaker Space dans Configuration → Fournisseurs.",
+          "expiredStatus": "Connexion au site chinois expirée"
+        }
+      },
+      "about": {
+        "summary": "La plateforme de modèles de Snapmaker, conçue autour de son imprimante U1. Les modèles mis en avant sont testés à l’impression, avec des profils optimisés pour l’impression multicolore.",
+        "signIn": "Votre propre connexion. Elle dure un jour.",
+        "grab": "Le seul moyen de renouveler la connexion. Sans lui, vous en collez une nouvelle chaque jour.",
+        "setup": [
+          "Installez Thingport Grab, activez-le sur Snapmaker Space et ouvrez space.snapmaker.com en étant connecté (space.snapmaker.cn pour un compte chinois).",
+          "Grab garde ensuite la connexion à jour tant que votre navigateur est ouvert.",
+          "Manuellement : collez le cookie login_access_token dans Configuration → Fournisseurs. Il dure un jour."
+        ]
+      },
+      "admin": {
+        "description": "Modèles avec leurs profils d’impression, ainsi que les « J’aime » et favoris de chaque utilisateur, via son propre compte Snapmaker."
+      },
+      "sync": {
+        "notConnected": "Connectez Snapmaker Space dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et favoris."
+      }
+    },
+    "thangs": {
+      "connect": {
+        "steps": [
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir thangs.com en étant connecté. Votre compte est relié, et Thingport le garde connecté pendant environ un an.",
+          "Ou manuellement : connectez-vous à thangs.com, ouvrez les outils de développement de votre navigateur (F12) et rechargez la page.",
+          "Sous Réseau, choisissez n’importe quelle requête vers thangs.com/api, copiez son en-tête de requête Cookie (il contient les deux jetons) et collez-le ci-dessous."
+        ],
+        "placeholder": "Le cookie accessToken ou refreshToken, ou l’en-tête Cookie complet"
+      },
+      "status": {
+        "notConnected": "Thangs ne remet ses fichiers qu’aux utilisateurs connectés. Reliez votre compte pour importer ses modèles.",
+        "expired": "La connexion a expiré. Connectez-vous à thangs.com avec Thingport Grab, ou reconnectez Thangs dans Configuration → Fournisseurs.",
+        "expiredStatus": "Connexion expirée",
+        "disabledReason": "Thangs : connectez votre compte dans Configuration → Fournisseurs"
+      },
+      "about": {
+        "summary": "Un moteur de recherche de modèles 3D de Physna qui trouve les modèles par leur forme comme par leur nom, avec une place de marché et des abonnements de créateurs.",
+        "signIn": "Votre propre connexion ; Thingport la renouvelle pendant environ un an.",
+        "grab": "Relie votre compte en une seule visite sur thangs.com.",
+        "setup": [
+          "Installez Thingport Grab, activez-le sur Thangs et ouvrez thangs.com en étant connecté.",
+          "Manuellement : copiez l’en-tête Cookie d’une requête vers thangs.com/api et collez-le dans Configuration → Fournisseurs.",
+          "Les comptes gratuits téléchargent un nombre limité de modèles par jour."
+        ]
+      },
+      "admin": {
+        "description": "Modèles gratuits et achetés, « J’aime » et collections, via le propre compte Thangs de chaque utilisateur."
+      },
+      "sync": {
+        "notConnected": "Connectez Thangs dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos « J’aime » et collections."
+      }
+    },
+    "thingiverse": {
+      "connect": {
+        "steps": [
+          "Connectez-vous à thingiverse.com et ouvrez thingiverse.com/apps/create.",
+          "Créez une application de n’importe quel type, par exemple « Desktop app ».",
+          "Copiez le jeton d’application affiché et collez-le ci-dessous."
+        ],
+        "placeholder": "Collez le jeton d’application",
+        "shared": "Ce jeton est partagé par tous les utilisateurs de cette instance Thingport."
+      },
+      "status": {
+        "adminOnly": "Seul un administrateur de cette instance Thingport peut effectuer cette configuration.",
+        "disabledReason": "Thingiverse : l’administrateur n’a pas encore configuré de clé d’API"
+      },
+      "about": {
+        "summary": "L’une des bibliothèques de modèles imprimables en 3D créés par les utilisateurs les plus anciennes et les plus vastes, la plupart gratuits et sous licence libre.",
+        "signIn": "Un seul jeton d’application pour tous, défini par un administrateur.",
+        "grab": "Pratique pour importer depuis les pages de Thingiverse, mais pas nécessaire.",
+        "setup": [
+          "Connectez-vous à thingiverse.com et ouvrez thingiverse.com/apps/create.",
+          "Créez une application d’un type sans URL de redirection, comme Desktop app, et copiez son App Token.",
+          "Un administrateur le colle dans Configuration → Fournisseurs → Thingiverse, ou dans Administration → Fournisseurs."
+        ]
+      },
+      "admin": {
+        "description": "Importations, collections et modèles aimés, via le jeton d’application de cette instance Thingport.",
+        "keyStatus": {
+          "set": "Jeton d’application configuré",
+          "missing": "Aucun jeton d’application : les importations Thingiverse ne fonctionneront pas tant que vous n’en aurez pas configuré un"
+        },
+        "key": {
+          "heading": "Jeton d’application Thingiverse",
+          "helpText": "Créez une application sur thingiverse.com/apps/create (de n’importe quel type, par exemple « Desktop ») et collez le jeton d’application affiché.",
+          "statusConfigured": "Un jeton d’application est actuellement configuré.",
+          "statusNotConfigured": "Aucun jeton d’application n’est encore configuré : les importations Thingiverse échoueront tant qu’un jeton ne sera pas défini.",
+          "tokenLabel": "Jeton d’application",
+          "tokenPlaceholder": "Collez un nouveau jeton pour remplacer le jeton actuel",
+          "tokenHelperConfigured": "Pour des raisons de sécurité, le jeton actuel n’est plus jamais affiché : laissez ce champ vide pour le conserver, ou collez-en un nouveau pour le remplacer.",
+          "save": "Enregistrer",
+          "saving": "Enregistrement…",
+          "clear": "Supprimer le jeton",
+          "saved": "Enregistré.",
+          "cleared": "Jeton d’application supprimé.",
+          "failed": "Échec de l’enregistrement des paramètres Thingiverse."
+        }
+      },
+      "sync": {
+        "notConnected": "Thingiverse n’est pas encore connecté sur cette instance Thingport. Un administrateur peut le connecter dans Configuration > Fournisseurs.",
+        "usernameHint": "Thingport affiche vos collections publiques Thingiverse. Cette information n’est demandée qu’une fois.",
+        "usernamePlaceholder": "Nom d’utilisateur ou lien du profil",
+        "showing": "Affichage des collections publiques de @{{user}}.",
+        "forgetMessage": "Thingport n’affiche plus vos collections Thingiverse tant que vous n’avez pas à nouveau indiqué votre nom d’utilisateur. Les synchronisations déjà configurées conservent leurs modèles."
       }
     },
     "threedexport": {
@@ -8568,35 +8591,35 @@
         "notConnected": "Connectez 3DExport dans Configuration > Fournisseurs, ou visitez-le connecté avec Thingport Grab, pour voir ici vos collections."
       }
     },
-    "qidimaker": {
+    "toymakr3d": {
       "connect": {
         "steps": [
-          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir www.qidimaker.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
-          "Ou manuellement : connectez-vous à www.qidimaker.com et ouvrez les outils de développement de votre navigateur (F12).",
-          "Sous Application (Chrome, Edge) ou Stockage (Firefox) → Cookies → https://www.qidimaker.com, copiez la valeur du cookie token et collez-la ci-dessous."
+          "Le plus simple : avec Thingport Grab, il suffit d’ouvrir toymakr3d.com en étant connecté. Votre compte est relié, et une nouvelle connexion est envoyée chaque fois que vous vous y reconnectez.",
+          "Ou manuellement : connectez-vous à toymakr3d.com et ouvrez les outils de développement de votre navigateur (F12).",
+          "Dans l’onglet Réseau, rechargez la page, cliquez sur n’importe quelle requête vers toymakr3d.com, copiez son en-tête Cookie et collez-le ci-dessous."
         ],
-        "placeholder": "La valeur du cookie token"
+        "placeholder": "L’en-tête Cookie d’une requête à toymakr3d.com faite en étant connecté"
       },
       "status": {
-        "notConnected": "Reliez votre compte pour lire vos « J’aime » et vos collections privées QIDI Maker. Ses modèles et les collections publiques de chacun s’importent sans lui.",
-        "expired": "La connexion a expiré. Connectez-vous à www.qidimaker.com avec Thingport Grab, ou reconnectez QIDI Maker dans Configuration → Fournisseurs.",
+        "notConnected": "Toymakr3D ne remet ses fichiers qu’aux utilisateurs connectés, modèles gratuits compris. Reliez votre compte pour les importer et pour lire vos produits aimés.",
+        "expired": "La connexion a expiré. Connectez-vous à toymakr3d.com avec Thingport Grab, ou reconnectez Toymakr3D dans Configuration → Fournisseurs.",
         "expiredStatus": "Connexion expirée",
-        "disabledReason": "QIDI Maker : connectez votre compte dans Configuration → Fournisseurs"
+        "disabledReason": "Toymakr3D : connectez votre compte dans Configuration → Fournisseurs"
       },
       "about": {
-        "summary": "La communauté de modèles de QIDI Tech pour ses imprimantes X-Plus, X-Max et Q, avec des profils d’impression faits dans QIDI Studio.",
-        "signIn": "Aucune pour importer ; votre connexion ajoute vos collections et vos « J’aime ».",
-        "grab": "Envoie votre connexion lorsque vous visitez www.qidimaker.com.",
+        "summary": "Le site d’un seul créateur, consacré aux robots et mechas articulés, la plupart gratuits : Transformers, Megazords, Gundams et compagnie.",
+        "signIn": "Votre propre connexion, pour les fichiers et vos « J’aime ».",
+        "grab": "Envoie votre connexion lorsque vous visitez toymakr3d.com.",
         "setup": [
-          "Importez n’importe quel lien de modèle ; aucune connexion n’est nécessaire.",
-          "Pour vos collections et vos « J’aime » : installez Thingport Grab, activez-le sur QIDI Maker et ouvrez www.qidimaker.com en étant connecté."
+          "Installez Thingport Grab, activez-le sur Toymakr3D et ouvrez toymakr3d.com en étant connecté.",
+          "Manuellement : copiez l’en-tête Cookie d’une requête à toymakr3d.com faite en étant connecté et collez-le dans Configuration → Fournisseurs."
         ]
       },
       "admin": {
-        "description": "Les modèles avec leurs profils d’impression, les collections (celles de chaque utilisateur et les collections publiques de chacun) et les « J’aime » de chaque utilisateur. Les modèles et les collections publiques s’importent sans connexion ; les « J’aime » et les collections privées demandent celle de l’utilisateur."
+        "description": "Les modèles et les produits aimés de chaque utilisateur. Les deux demandent la connexion de l’utilisateur ; seules les pages des modèles se lisent sans elle."
       },
       "sync": {
-        "notConnected": "Connectez QIDI Maker dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir vos collections et vos « J’aime » ici."
+        "notConnected": "Connectez Toymakr3D dans Configuration > Fournisseurs, ou visitez-le avec Thingport Grab, pour voir ici vos produits aimés."
       }
     },
     "voxelshare": {

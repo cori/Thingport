@@ -147,6 +147,11 @@
     "group": "providers"
   },
   {
+    "value": "builtin:providers/forgejo",
+    "name": "Forgejo",
+    "group": "providers"
+  },
+  {
     "value": "builtin:ai/ai21",
     "name": "AI21",
     "group": "ai"

@@ -4,12 +4,12 @@ Forgejo is a community-run Git forge, forked from Gitea in 2022 and developed by
 [Codeberg](https://codeberg.org) is its flagship public instance, and the same software runs on countless
 self-hosted servers — Thingport knows Codeberg out of the box, and an admin can add their own instances.
 
-| At a glance    |                                                                                 |
-| -------------- | ------------------------------------------------------------------------------- |
-| Sign-in        | None (public repositories)                                                      |
-| Thingport Grab | Optional on Codeberg -- self-hosted instances import server-side regardless      |
-| FlareSolverr   | Not needed                                                                      |
-| Imports        | A whole repository, a directory inside one, or a single file                    |
+| At a glance    |                                                                             |
+| -------------- | --------------------------------------------------------------------------- |
+| Sign-in        | None (public repositories)                                                  |
+| Thingport Grab | Optional on Codeberg -- self-hosted instances import server-side regardless |
+| FlareSolverr   | Not needed                                                                  |
+| Imports        | A whole repository, a directory inside one, or a single file                |
 
 ## What comes in
 

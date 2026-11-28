@@ -38,7 +38,13 @@ describe("provider filters", () => {
   });
 
   it("takes any of the sign-ins asked for", () => {
-    expect(shown({ signIns: ["none", "key"] })).toEqual(["printables", "thingiverse", "myminifactory", "owlcad"]);
+    expect(shown({ signIns: ["none", "key"] })).toEqual([
+      "printables",
+      "thingiverse",
+      "myminifactory",
+      "owlcad",
+      "forgejo",
+    ]);
     expect(signInKind("myminifactory")).toBe("key");
     expect(signInKind("eufymake")).toBe("optional");
   });

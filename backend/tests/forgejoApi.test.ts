@@ -80,9 +80,7 @@ describe("forgejo model resolution", () => {
       }),
     );
 
-    const model = await resolveForgejoModel(
-      `codeberg.org/cori/openscad-designs@commit~${SHA}:big-orange-splot`,
-    );
+    const model = await resolveForgejoModel(`codeberg.org/cori/openscad-designs@commit~${SHA}:big-orange-splot`);
     expect(model?.files).toEqual([
       {
         path: "big-orange-splot/splot.scad",
@@ -114,13 +112,9 @@ describe("forgejo model resolution", () => {
   });
 
   it("a 429 listing answer is a rate-limit error, not an empty model", async () => {
-    stubFetch(
-      withRepoMeta((url) =>
-        url.includes("/contents/big-orange-splot?") ? json({}, 429) : null,
-      ),
+    stubFetch(withRepoMeta((url) => (url.includes("/contents/big-orange-splot?") ? json({}, 429) : null)));
+    await expect(resolveForgejoModel(`codeberg.org/cori/openscad-designs@main:big-orange-splot`)).rejects.toMatchObject(
+      { status: 429 },
     );
-    await expect(
-      resolveForgejoModel(`codeberg.org/cori/openscad-designs@main:big-orange-splot`),
-    ).rejects.toMatchObject({ status: 429 });
   });
 });

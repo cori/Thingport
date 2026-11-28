@@ -7160,246 +7160,37 @@
     }
   },
   "providers": {
-    "makerworld": {
+    "cgtrader": {
       "connect": {
         "steps": [
-          "在浏览器中登录 makerworld.com。",
-          "打开开发者工具（F12 或 ⌥⌘I），切换到网络（Network）标签页。",
-          "刷新页面，任选一个发往 makerworld.com 的请求。",
-          "在请求头（Request Headers）下，复制 Cookie 请求头的完整值，粘贴到下方。"
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 cgtrader.com 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
+          "或手动操作：登录 cgtrader.com，然后打开浏览器的开发者工具（F12）。",
+          "切换到网络（Network）标签页，刷新页面，点击任意一个 cgtrader.com 请求，复制它的 Cookie 请求头，然后粘贴到下方。"
         ],
-        "placeholder": "示例：mw_session=...; mw_token=...;"
+        "placeholder": "已登录的 cgtrader.com 请求的 Cookie 请求头"
       },
       "status": {
-        "expired": "登录信息已过期。请在“配置 → 模型网站”中用新的 Cookie 重新连接 MakerWorld。",
+        "notConnected": "CGTrader 只向已登录用户提供文件，免费模型也不例外。连接账号后，即可导入这些模型并读取你点赞的模型和心愿单。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 cgtrader.com，或在“配置 → 模型网站”中重新连接 CGTrader。",
         "expiredStatus": "登录信息已过期",
-        "disabledReason": "MakerWorld：未连接"
+        "disabledReason": "CGTrader：请在“配置 → 模型网站”中连接你的账号"
       },
       "about": {
-        "summary": "Bambu Lab 的 3D 打印模型分享平台，许多模型附带调校好的打印配置。适用于任何打印机，并提供用于定制模型的 MakerLab 工具。",
-        "signIn": "你自己的 MakerWorld 会话 Cookie。",
-        "grab": "替你读取 Cookie，还能导入整个合集而不会触发 MakerWorld 的频率限制。",
+        "summary": "创立于维尔纽斯的 3D 模型交易平台，拥有超过三百万个 3D 模型：游戏和影视素材、渲染图，以及庞大的 3D 打印模型目录，其中许多模型免费。",
+        "signIn": "你自己的登录信息，用于下载文件、读取你的点赞和心愿单。",
+        "grab": "你访问 cgtrader.com 时，它会发送你的登录信息，以及浏览器通过人机验证后获得的令牌。",
+        "flaresolverr": "为 Thingport 获取它自己的人机验证令牌，这样下载就不必等待 Grab 发送的令牌。",
         "setup": [
-          "安装 Thingport Grab，在已登录状态下从 MakerWorld 页面导入一次：它会为你连接 MakerWorld。",
-          "或手动操作：在浏览器开发者工具的应用（Application）→ Cookie → makerworld.com 中复制 token Cookie。",
-          "在“配置 → 模型网站”中右键点击 MakerWorld，选择“连接”并粘贴。"
+          "安装 Thingport Grab，在 CGTrader 上启用它，然后在已登录状态下打开 cgtrader.com。",
+          "手动操作：复制已登录的 cgtrader.com 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。",
+          "它的下载受 AWS 人机验证保护：请设置 FlareSolverr，或让 Grab 转交你浏览器的令牌。"
         ]
       },
       "admin": {
-        "description": "Bambu Lab 的模型网站：导入时附带打印配置，并可同步合集。"
+        "description": "模型，以及每个用户点赞的模型和心愿单。全部需要用户自己的登录信息，下载还需要来自 Grab 或 FlareSolverr 的人机验证令牌；只有模型页面无需登录即可读取。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 MakerWorld，即可在这里看到你的合集。Thingport 通过它的 Cookie 知道你在那里是谁。"
-      }
-    },
-    "printables": {
-      "status": {
-        "alwaysConnected": "Printables 默认已连接：无需账号或密钥。"
-      },
-      "about": {
-        "summary": "Prusa Research 的免费模型库，前身为 PrusaPrinters，设有比赛和 Prusameters 奖励。其文件适用于任何打印机。",
-        "signIn": "无需连接。",
-        "grab": "仅在获取你的私有合集和点赞时需要，因为 Printables 只向你本人显示它们。",
-        "setup": [
-          "无需设置：粘贴 Printables 链接，或用 Thingport Grab 从其页面导入。",
-          "如需私有合集和点赞，请在装有 Thingport Grab 的浏览器中以登录状态访问 Printables。"
-        ]
-      },
-      "admin": {
-        "description": "Prusa 的模型网站：可导入模型，并同步公开和私有合集。"
-      },
-      "sync": {
-        "notConnected": "目前无法访问 Printables。",
-        "usernameHint": "Thingport 会列出你在 Printables 上的公开合集。只需提供一次用户名。",
-        "usernamePlaceholder": "@用户名或个人主页链接",
-        "showing": "正在显示 @{{user}} 的合集。",
-        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 Printables 合集，Thingport Grab 也不再发送你的私有合集和点赞。已设置的同步会保留其中的模型；私有合集和点赞的同步将暂停，直到你再次提供用户名。",
-        "showingHelp": "Thingport Grab 发现你已登录 Printables 后，就会加入私有合集和点赞，因为 Printables 只向你本人显示它们。"
-      }
-    },
-    "thingiverse": {
-      "connect": {
-        "steps": [
-          "登录 thingiverse.com，然后打开 thingiverse.com/apps/create。",
-          "创建任意类型的应用，例如“Desktop app”。",
-          "复制页面显示的 App Token，粘贴到下方。"
-        ],
-        "placeholder": "粘贴 App Token",
-        "shared": "此令牌由此 Thingport 实例上的所有人共用。"
-      },
-      "status": {
-        "adminOnly": "只有此 Thingport 实例的管理员可以进行设置。",
-        "disabledReason": "Thingiverse：管理员尚未配置 API 密钥"
-      },
-      "about": {
-        "summary": "历史最悠久、规模最大的用户自制 3D 打印设计库之一，大多数作品免费且采用开放许可协议。",
-        "signIn": "由管理员设置一个所有人共用的 App Token。",
-        "grab": "方便从 Thingiverse 的页面导入，但并非必需。",
-        "setup": [
-          "登录 thingiverse.com，然后打开 thingiverse.com/apps/create。",
-          "创建一个无需重定向 URL 的应用类型（例如 Desktop app），并复制其 App Token。",
-          "由管理员将其粘贴到“配置 → 模型网站 → Thingiverse”或“管理 → 模型网站”中。"
-        ]
-      },
-      "admin": {
-        "description": "通过此 Thingport 实例的 App Token 导入模型、合集和已点赞的模型。",
-        "keyStatus": {
-          "set": "已设置 App Token",
-          "missing": "未设置 App Token：设置之前无法从 Thingiverse 导入"
-        },
-        "key": {
-          "heading": "Thingiverse App Token",
-          "helpText": "在 thingiverse.com/apps/create 创建一个应用（任意类型，例如“Desktop”），然后粘贴页面显示的 App Token。",
-          "statusConfigured": "当前已配置 App Token。",
-          "statusNotConfigured": "尚未配置 App Token，设置之前从 Thingiverse 导入都会失败。",
-          "tokenLabel": "App Token",
-          "tokenPlaceholder": "粘贴新令牌以替换当前令牌",
-          "tokenHelperConfigured": "出于安全考虑，当前令牌不会再次显示。留空即保留，粘贴新令牌则替换。",
-          "save": "保存",
-          "saving": "正在保存…",
-          "clear": "移除令牌",
-          "saved": "已保存。",
-          "cleared": "已移除 App Token。",
-          "failed": "保存 Thingiverse 设置失败。"
-        }
-      },
-      "sync": {
-        "notConnected": "此 Thingport 实例尚未连接 Thingiverse。管理员可以在“配置 > 模型网站”中连接。",
-        "usernameHint": "Thingport 会列出你在 Thingiverse 上的公开合集。只需提供一次用户名。",
-        "usernamePlaceholder": "用户名或个人主页链接",
-        "showing": "正在显示 @{{user}} 的公开合集。",
-        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 Thingiverse 合集。已设置的同步会保留其中的模型。"
-      }
-    },
-    "myminifactory": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 myminifactory.com 即可，它会为你连接账号。",
-          "或手动操作：登录 myminifactory.com，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → www.myminifactory.com 中，复制 PHPSESSID 的值，粘贴到下方。"
-        ],
-        "placeholder": "PHPSESSID 的值，或完整的 Cookie 请求头"
-      },
-      "status": {
-        "notConnected": "无需连接也能导入免费模型。连接账号后，可导入你购买的模型，以及需要登录的免费模型。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 myminifactory.com，或在“配置 → 模型网站”中重新连接 MyMiniFactory。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "MyMiniFactory：管理员尚未配置 API 密钥"
-      },
-      "about": {
-        "summary": "精选的免费和付费 3D 打印文件交易平台，以桌游微缩模型最为知名。模型上架前都经过审核。",
-        "signIn": "由管理员设置的 API 密钥；你自己的登录信息可加入你购买的模型。",
-        "grab": "你只需访问 myminifactory.com，它就会连接你的账号。",
-        "setup": [
-          "管理员在 myminifactory.com/settings/developer 创建一个应用，并将其 API 密钥保存到“管理 → 模型网站”中。",
-          "如需已购买的模型，请在装有 Thingport Grab 的浏览器中以登录状态打开 myminifactory.com，或在“配置 → 模型网站”中粘贴你的 PHPSESSID Cookie。"
-        ]
-      },
-      "admin": {
-        "description": "通过此 Thingport 实例的 API 密钥导入模型和公开合集；通过每个用户自己的 MyMiniFactory 账号导入已购买的模型。",
-        "keyStatus": {
-          "set": "已设置 API 密钥",
-          "missing": "未设置 API 密钥：设置之前无法从 MyMiniFactory 导入"
-        },
-        "key": {
-          "heading": "MyMiniFactory API 密钥",
-          "helpText": "在 myminifactory.com/settings/developer/application 创建一个应用，然后粘贴页面显示的 API 密钥。没有它也能下载免费模型，但读取模型信息和你的合集需要它。",
-          "statusConfigured": "当前已配置 API 密钥。",
-          "statusNotConfigured": "尚未配置 API 密钥，设置之前从 MyMiniFactory 导入都会失败。",
-          "tokenLabel": "API 密钥",
-          "tokenPlaceholder": "粘贴新密钥以替换当前密钥",
-          "tokenHelperConfigured": "出于安全考虑，当前密钥不会再次显示。留空即保留，粘贴新密钥则替换。",
-          "save": "保存",
-          "saving": "正在保存…",
-          "clear": "移除密钥",
-          "saved": "已保存。",
-          "cleared": "已移除 API 密钥。",
-          "failed": "保存 MyMiniFactory 设置失败。"
-        }
-      },
-      "sync": {
-        "notConnected": "此 Thingport 实例尚未连接 MyMiniFactory。管理员可以在“配置 > 模型网站”中连接。",
-        "usernameHint": "Thingport 会列出你在 MyMiniFactory 上的公开合集。只需提供一次用户名。",
-        "usernamePlaceholder": "用户名或个人主页链接",
-        "showing": "正在显示 @{{user}} 的公开合集。",
-        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 MyMiniFactory 合集。已设置的同步会保留其中的模型。"
-      }
-    },
-    "snapmaker": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 space.snapmaker.com 即可。它会连接你的账号并持续更新登录信息，因为 Snapmaker 的登录信息只能保持一天。",
-          "或手动操作：登录 space.snapmaker.com，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → space.snapmaker.com 中，复制 login_access_token 的值，粘贴到下方。手动粘贴的登录信息只能保持一天。"
-        ],
-        "placeholder": "login_access_token 的值，或完整的 Cookie 请求头",
-        "cn": {
-          "steps": [
-            "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 space.snapmaker.cn 即可。它会连接你的账号并持续更新登录信息，因为 Snapmaker 的登录信息只能保持一天。",
-            "如果你在 Grab 支持中国站之前就已允许它访问 Snapmaker Space，还需在浏览器的扩展设置（网站访问权限）中允许它访问 space.snapmaker.cn 和 id.snapmaker.cn。",
-            "或手动操作：登录 space.snapmaker.cn，然后打开浏览器的开发者工具（F12）。",
-            "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → space.snapmaker.cn 中，复制 login_access_token 的值，粘贴到下方。手动粘贴的登录信息只能保持一天。"
-          ],
-          "placeholder": "login_access_token 的值，或完整的 Cookie 请求头"
-        }
-      },
-      "status": {
-        "notConnected": "Snapmaker 只向已登录用户提供文件。连接账号后，即可导入其模型以及你的点赞和书签。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 space.snapmaker.com，或在“配置 → 模型网站”中重新连接 Snapmaker Space。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "Snapmaker Space：请在“配置 → 模型网站”中连接你的账号",
-        "cn": {
-          "expired": "中国站的登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 space.snapmaker.cn，或在“配置 → 模型网站”中重新连接 Snapmaker Space 中国站。",
-          "expiredStatus": "中国站的登录信息已过期"
-        }
-      },
-      "about": {
-        "summary": "Snapmaker 的模型平台，围绕其 U1 打印机打造。精选模型都经过试打，并附带为多色打印调校的配置。",
-        "signIn": "你自己的登录信息，有效期一天。",
-        "grab": "唯一能续期登录信息的方式。没有它，你每天都得粘贴新的登录信息。",
-        "setup": [
-          "安装 Thingport Grab，在 Snapmaker Space 上启用它，然后在已登录状态下打开 space.snapmaker.com（中国站账号请打开 space.snapmaker.cn）。",
-          "之后只要浏览器开着，Grab 就会持续更新登录信息。",
-          "手动操作：在“配置 → 模型网站”中粘贴 login_access_token Cookie，有效期一天。"
-        ]
-      },
-      "admin": {
-        "description": "通过每个用户自己的 Snapmaker 账号，导入模型及其打印配置，以及每个用户的点赞和书签。"
-      },
-      "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 Snapmaker Space，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和书签。"
-      }
-    },
-    "makeronline": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 makeronline.com 即可。它会连接你的账号，并导入正在等待它的 MakerOnline 模型，因为 MakerOnline 只把文件提供给它自己的页面。",
-          "或手动操作：登录 makeronline.com，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → www.makeronline.com 中，复制 mo_access_token 的值，粘贴到下方。它的有效期约为三个月。"
-        ],
-        "placeholder": "mo_access_token 的值，或完整的 Cookie 请求头"
-      },
-      "status": {
-        "notConnected": "连接账号后即可读取你在 MakerOnline 上的点赞和私有合集。其文件始终通过 Thingport Grab 获取。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 makeronline.com，或在“配置 → 模型网站”中重新连接 MakerOnline。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "MakerOnline：请在“配置 → 模型网站”中连接你的账号"
-      },
-      "about": {
-        "summary": "Anycubic 的模型平台：提供免费和付费模型、设计大赛，以及 AI 文字转 3D 工具。",
-        "signIn": "导入无需登录；登录后可加入你的点赞和私有合集。",
-        "grab": "所有 MakerOnline 文件都由 Grab 在 makeronline.com 页面中下载。在其他地方发起的导入会等待它。",
-        "setup": [
-          "安装 Thingport Grab，并在 MakerOnline 上启用它。",
-          "从模型页面导入，或打开任意 makeronline.com 页面，导入正在等待 Grab 的模型。",
-          "如果你在那里已登录，Grab 还会连接你的账号，以获取你的点赞和私有合集。"
-        ]
-      },
-      "admin": {
-        "description": "模型及其打印配置、合集，以及每个用户的点赞。文件通过 Thingport Grab 获取：MakerOnline 只把文件提供给它自己的页面。"
-      },
-      "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 MakerOnline，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
+        "notConnected": "在“配置 > 模型网站”中连接 CGTrader，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你点赞的模型和心愿单。"
       }
     },
     "crealitycloud": {
@@ -7432,69 +7223,6 @@
       },
       "sync": {
         "notConnected": "在“配置 > 模型网站”中连接 Creality Cloud，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
-      }
-    },
-    "nexprint": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 nexprint.com 即可。它会连接你的账号，并在你访问时保持连接。",
-          "或手动操作：登录 nexprint.com，打开浏览器的开发者工具（F12），然后刷新页面。",
-          "在网络（Network）中，任选一个发往 nexprint.com/gateway 的请求，复制它的 Authorization 请求头（或 auth_token Cookie），粘贴到下方。"
-        ],
-        "placeholder": "auth_token Cookie，或 Authorization 请求头"
-      },
-      "status": {
-        "notConnected": "NexPrint 只向已登录用户提供文件。连接账号后即可导入其模型。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 nexprint.com，或在“配置 → 模型网站”中重新连接 NexPrint。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "NexPrint：请在“配置 → 模型网站”中连接你的账号"
-      },
-      "about": {
-        "summary": "Elegoo 的开放模型平台，于 2025 年上线。它将 Elegoo 自己的模型库与社区设计结合在一起，并支持 Elegoo Slicer 和 OrcaSlicer。",
-        "signIn": "你自己的登录信息，网站会在你使用时为其续期。",
-        "grab": "你访问 nexprint.com 时，它会发送续期后的登录信息。",
-        "setup": [
-          "安装 Thingport Grab，在 NexPrint 上启用它，然后在已登录状态下打开 nexprint.com。",
-          "手动操作：复制一个 nexprint.com/gateway 请求的 Authorization 请求头，粘贴到“配置 → 模型网站”中。"
-        ]
-      },
-      "admin": {
-        "description": "通过每个用户自己的 NexPrint 账号，导入模型及其打印配置，以及合集。"
-      },
-      "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 NexPrint，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的合集。"
-      }
-    },
-    "thangs": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 thangs.com 即可。它会连接你的账号，Thingport 会让连接保持约一年。",
-          "或手动操作：登录 thangs.com，打开浏览器的开发者工具（F12），然后刷新页面。",
-          "在网络（Network）中，任选一个发往 thangs.com/api 的请求，复制它的 Cookie 请求头（其中包含两个令牌），粘贴到下方。"
-        ],
-        "placeholder": "accessToken 或 refreshToken Cookie，或完整的 Cookie 请求头"
-      },
-      "status": {
-        "notConnected": "Thangs 只向已登录用户提供文件。连接账号后即可导入其模型。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 thangs.com，或在“配置 → 模型网站”中重新连接 Thangs。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "Thangs：请在“配置 → 模型网站”中连接你的账号"
-      },
-      "about": {
-        "summary": "Physna 推出的 3D 模型搜索引擎，既能按名称也能按形状查找模型，还设有交易市场和设计者会员。",
-        "signIn": "你自己的登录信息；Thingport 会为其续期约一年。",
-        "grab": "访问一次 thangs.com 即可连接你的账号。",
-        "setup": [
-          "安装 Thingport Grab，在 Thangs 上启用它，然后在已登录状态下打开 thangs.com。",
-          "手动操作：复制一个 thangs.com/api 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。",
-          "免费账号每天只能下载有限数量的模型。"
-        ]
-      },
-      "admin": {
-        "description": "通过每个用户自己的 Thangs 账号，导入免费和已购买的模型、点赞和合集。"
-      },
-      "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 Thangs，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
       }
     },
     "cults3d": {
@@ -7577,66 +7305,86 @@
         "notConnected": "在“配置 > 模型网站”中连接 eufyMake，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞。"
       }
     },
-    "pinshape": {
+    "fab365": {
       "connect": {
         "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 pinshape.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
-          "或手动操作：登录 pinshape.com 时勾选 Remember Me，让登录信息保持一年，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → pinshape.com 中，复制 remember_token 的值，粘贴到下方。也可以使用已登录的 pinshape.com 请求的 Cookie 请求头。"
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 fab365.net 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
+          "或手动操作：登录 fab365.net，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ 本地存储（Local storage）→ fab365.net 中，复制 accessToken 和 refreshToken 的值，粘贴到下方，每个值单独一行，写在其名称之后（accessToken: … 和 refreshToken: …）。有了 refreshToken，Thingport 会自己为登录信息续期；只有 accessToken 的话，约 100 分钟后就会失效，需要重新粘贴。"
         ],
-        "placeholder": "remember_token Cookie，或已登录请求的 Cookie 请求头"
+        "placeholder": "accessToken: … 和 refreshToken: …，各占一行"
       },
       "status": {
-        "notConnected": "Pinshape 只向已登录用户提供文件。连接账号后即可导入其模型；读取合集和点赞则无需连接。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 pinshape.com，或在“配置 → 模型网站”中重新连接 Pinshape。",
+        "notConnected": "Fab365 只向已登录会员提供文件，免费模型也不例外。连接账号后，即可导入你拥有的模型并查看你的收藏。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 fab365.net，或在“配置 → 模型网站”中重新连接 Fab365。",
         "expiredStatus": "登录信息已过期",
-        "disabledReason": "Pinshape：请在“配置 → 模型网站”中连接你的账号"
+        "disabledReason": "Fab365：请在“配置 → 模型网站”中连接你的账号"
       },
       "about": {
-        "summary": "运营多年的社区模型网站，现由 MatterHackers 运营：提供免费模型，以及任何人都可以关注的合集。",
-        "signIn": "你自己的登录信息，用于下载文件；读取合集和点赞则无需登录。",
-        "grab": "你访问 pinshape.com 时，它会发送你的登录信息。",
+        "summary": "韩国的模型交易平台，以精心设计的打印作品著称——SpaceX 火箭、可折叠机器人、星球大战飞船——大多数无需支撑即可打印。",
+        "signIn": "你自己的登录信息，用于下载文件和读取你的收藏；读取其模型页面则无需登录。",
+        "grab": "你访问 fab365.net 时，它会发送你的登录信息，让 Thingport 可以下载文件并读取你的收藏。",
         "setup": [
-          "安装 Thingport Grab，在 Pinshape 上启用它，然后在已登录状态下打开 pinshape.com。",
-          "手动操作：从已登录的 pinshape.com 标签页复制 remember_token Cookie，粘贴到“配置 → 模型网站”中。"
+          "安装 Thingport Grab，在 Fab365 上启用它，然后在已登录状态下打开 fab365.net。",
+          "手动操作：从已登录的 fab365.net 标签页的本地存储中复制 accessToken 和 refreshToken 的值，粘贴到“配置 → 模型网站”中，每个值单独一行，写在其名称之后。"
         ]
       },
       "admin": {
-        "description": "模型，以及任何人的合集和点赞。读取列表无需登录；下载文件需要每个用户自己的登录信息。"
+        "description": "模型和你的收藏。读取模型页面无需登录；下载文件需要每个用户自己的登录信息。免费模型和你拥有的模型会被导入；你尚未拥有的付费模型或兑换券模型，需要你先在 Fab365 上购买或兑换。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 Pinshape，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
+        "notConnected": "在“配置 > 模型网站”中连接 Fab365，或在装有 Thingport Grab 的浏览器中以登录状态访问它，即可在这里看到你的收藏。"
       }
     },
-    "toymakr3d": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 toymakr3d.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
-          "或手动操作：登录 toymakr3d.com，然后打开浏览器的开发者工具（F12）。",
-          "切换到网络（Network）标签页，刷新页面，点击任意一个 toymakr3d.com 请求，复制它的 Cookie 请求头，然后粘贴到下方。"
-        ],
-        "placeholder": "已登录的 toymakr3d.com 请求的 Cookie 请求头"
-      },
+    "forgejo": {
       "status": {
-        "notConnected": "Toymakr3D 只向已登录用户提供文件，免费模型也不例外。连接账号后，即可导入这些模型并读取你点赞的商品。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 toymakr3d.com，或在“配置 → 模型网站”中重新连接 Toymakr3D。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "Toymakr3D：请在“配置 → 模型网站”中连接你的账号"
+        "alwaysConnected": "Forgejo 可自动连接：公开仓库无需账号或密钥。"
       },
       "about": {
-        "summary": "由一位设计者独立运营的网站，提供可动机器人和机甲模型，大多免费：变形金刚、Megazord、高达之类。",
-        "signIn": "你自己的登录信息，用于下载文件和读取你的点赞。",
-        "grab": "你访问 toymakr3d.com 时，它会发送你的登录信息。",
+        "summary": "一个由非营利组织 Codeberg e.V. 维护的社区 Git 代码托管平台，运行于成千上万台服务器上，其中最知名的是 Codeberg。",
+        "signIn": "无需连接：公开仓库无需账号即可导入。",
+        "grab": "可直接从 Codeberg 的仓库页面导入；自托管实例在服务器端导入，从不需要 Grab。",
         "setup": [
-          "安装 Thingport Grab，在 Toymakr3D 上启用它，然后在已登录状态下打开 toymakr3d.com。",
-          "手动操作：复制已登录的 toymakr3d.com 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。"
+          "无需任何设置：粘贴一个仓库链接——整个仓库、某个目录或单个文件——在 Codeberg 上，或在管理员列出的自托管实例上。",
+          "链接可以指定到分支、标签或提交；导入将固定在该修订版本。"
         ]
       },
       "admin": {
-        "description": "模型及每个用户点赞的商品。两者都需要用户自己的登录信息；只有模型页面无需登录即可读取。"
+        "description": "来自 Forgejo 实例的仓库、目录和文件：开箱即用支持 Codeberg，自托管实例通过 THINGPORT_FORGEJO_HOSTS 添加。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 Toymakr3D，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你点赞的商品。"
+        "notConnected": "暂时无法连接到该代码托管服务器。"
+      }
+    },
+    "grabcad": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 grabcad.com 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
+          "或手动操作：登录 grabcad.com，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → grabcad.com 中，复制 _grabcad_session 的值，粘贴到下方。也可以使用已登录的 grabcad.com 请求的 Cookie 请求头。"
+        ],
+        "placeholder": "_grabcad_session Cookie，或已登录请求的 Cookie 请求头"
+      },
+      "status": {
+        "notConnected": "GrabCAD 只向已登录用户提供文件。连接账号后即可导入其模型；读取任何人的点赞则无需连接。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 grabcad.com，或在“配置 → 模型网站”中重新连接 GrabCAD。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "GrabCAD：请在“配置 → 模型网站”中连接你的账号"
+      },
+      "about": {
+        "summary": "Stratasys 旗下的工程师社区：拥有数百万个免费 CAD 模型，从机械零件到完整装配体，大多为 STEP 文件。",
+        "signIn": "你自己的登录信息，用于下载文件；读取任何人的点赞则无需登录。",
+        "grab": "你访问 grabcad.com 时，它会发送你的登录信息。登录信息在最后一次使用后保持两天有效，所以时不时访问一下就能保持登录。",
+        "setup": [
+          "安装 Thingport Grab，在 GrabCAD 上启用它，然后在已登录状态下打开 grabcad.com。",
+          "手动操作：从已登录的 grabcad.com 标签页复制 _grabcad_session Cookie，粘贴到“配置 → 模型网站”中。"
+        ]
+      },
+      "admin": {
+        "description": "模型，以及任何人的点赞。读取点赞无需登录；下载文件需要每个用户自己的登录信息。Thingport 导入其中的 STEP、STL、3MF 和 OBJ 文件，不导入各 CAD 软件的原生格式。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 GrabCAD，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞。"
       }
     },
     "makerables": {
@@ -7670,68 +7418,68 @@
         "notConnected": "在“配置 > 模型网站”中连接 Makerables，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你保存的项目。"
       }
     },
-    "cgtrader": {
+    "makeronline": {
       "connect": {
         "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 cgtrader.com 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
-          "或手动操作：登录 cgtrader.com，然后打开浏览器的开发者工具（F12）。",
-          "切换到网络（Network）标签页，刷新页面，点击任意一个 cgtrader.com 请求，复制它的 Cookie 请求头，然后粘贴到下方。"
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 makeronline.com 即可。它会连接你的账号，并导入正在等待它的 MakerOnline 模型，因为 MakerOnline 只把文件提供给它自己的页面。",
+          "或手动操作：登录 makeronline.com，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → www.makeronline.com 中，复制 mo_access_token 的值，粘贴到下方。它的有效期约为三个月。"
         ],
-        "placeholder": "已登录的 cgtrader.com 请求的 Cookie 请求头"
+        "placeholder": "mo_access_token 的值，或完整的 Cookie 请求头"
       },
       "status": {
-        "notConnected": "CGTrader 只向已登录用户提供文件，免费模型也不例外。连接账号后，即可导入这些模型并读取你点赞的模型和心愿单。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 cgtrader.com，或在“配置 → 模型网站”中重新连接 CGTrader。",
+        "notConnected": "连接账号后即可读取你在 MakerOnline 上的点赞和私有合集。其文件始终通过 Thingport Grab 获取。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 makeronline.com，或在“配置 → 模型网站”中重新连接 MakerOnline。",
         "expiredStatus": "登录信息已过期",
-        "disabledReason": "CGTrader：请在“配置 → 模型网站”中连接你的账号"
+        "disabledReason": "MakerOnline：请在“配置 → 模型网站”中连接你的账号"
       },
       "about": {
-        "summary": "创立于维尔纽斯的 3D 模型交易平台，拥有超过三百万个 3D 模型：游戏和影视素材、渲染图，以及庞大的 3D 打印模型目录，其中许多模型免费。",
-        "signIn": "你自己的登录信息，用于下载文件、读取你的点赞和心愿单。",
-        "grab": "你访问 cgtrader.com 时，它会发送你的登录信息，以及浏览器通过人机验证后获得的令牌。",
-        "flaresolverr": "为 Thingport 获取它自己的人机验证令牌，这样下载就不必等待 Grab 发送的令牌。",
+        "summary": "Anycubic 的模型平台：提供免费和付费模型、设计大赛，以及 AI 文字转 3D 工具。",
+        "signIn": "导入无需登录；登录后可加入你的点赞和私有合集。",
+        "grab": "所有 MakerOnline 文件都由 Grab 在 makeronline.com 页面中下载。在其他地方发起的导入会等待它。",
         "setup": [
-          "安装 Thingport Grab，在 CGTrader 上启用它，然后在已登录状态下打开 cgtrader.com。",
-          "手动操作：复制已登录的 cgtrader.com 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。",
-          "它的下载受 AWS 人机验证保护：请设置 FlareSolverr，或让 Grab 转交你浏览器的令牌。"
+          "安装 Thingport Grab，并在 MakerOnline 上启用它。",
+          "从模型页面导入，或打开任意 makeronline.com 页面，导入正在等待 Grab 的模型。",
+          "如果你在那里已登录，Grab 还会连接你的账号，以获取你的点赞和私有合集。"
         ]
       },
       "admin": {
-        "description": "模型，以及每个用户点赞的模型和心愿单。全部需要用户自己的登录信息，下载还需要来自 Grab 或 FlareSolverr 的人机验证令牌；只有模型页面无需登录即可读取。"
+        "description": "模型及其打印配置、合集，以及每个用户的点赞。文件通过 Thingport Grab 获取：MakerOnline 只把文件提供给它自己的页面。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 CGTrader，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你点赞的模型和心愿单。"
+        "notConnected": "在“配置 > 模型网站”中连接 MakerOnline，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
       }
     },
-    "grabcad": {
+    "makerworld": {
       "connect": {
         "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 grabcad.com 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
-          "或手动操作：登录 grabcad.com，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → grabcad.com 中，复制 _grabcad_session 的值，粘贴到下方。也可以使用已登录的 grabcad.com 请求的 Cookie 请求头。"
+          "在浏览器中登录 makerworld.com。",
+          "打开开发者工具（F12 或 ⌥⌘I），切换到网络（Network）标签页。",
+          "刷新页面，任选一个发往 makerworld.com 的请求。",
+          "在请求头（Request Headers）下，复制 Cookie 请求头的完整值，粘贴到下方。"
         ],
-        "placeholder": "_grabcad_session Cookie，或已登录请求的 Cookie 请求头"
+        "placeholder": "示例：mw_session=...; mw_token=...;"
       },
       "status": {
-        "notConnected": "GrabCAD 只向已登录用户提供文件。连接账号后即可导入其模型；读取任何人的点赞则无需连接。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 grabcad.com，或在“配置 → 模型网站”中重新连接 GrabCAD。",
+        "expired": "登录信息已过期。请在“配置 → 模型网站”中用新的 Cookie 重新连接 MakerWorld。",
         "expiredStatus": "登录信息已过期",
-        "disabledReason": "GrabCAD：请在“配置 → 模型网站”中连接你的账号"
+        "disabledReason": "MakerWorld：未连接"
       },
       "about": {
-        "summary": "Stratasys 旗下的工程师社区：拥有数百万个免费 CAD 模型，从机械零件到完整装配体，大多为 STEP 文件。",
-        "signIn": "你自己的登录信息，用于下载文件；读取任何人的点赞则无需登录。",
-        "grab": "你访问 grabcad.com 时，它会发送你的登录信息。登录信息在最后一次使用后保持两天有效，所以时不时访问一下就能保持登录。",
+        "summary": "Bambu Lab 的 3D 打印模型分享平台，许多模型附带调校好的打印配置。适用于任何打印机，并提供用于定制模型的 MakerLab 工具。",
+        "signIn": "你自己的 MakerWorld 会话 Cookie。",
+        "grab": "替你读取 Cookie，还能导入整个合集而不会触发 MakerWorld 的频率限制。",
         "setup": [
-          "安装 Thingport Grab，在 GrabCAD 上启用它，然后在已登录状态下打开 grabcad.com。",
-          "手动操作：从已登录的 grabcad.com 标签页复制 _grabcad_session Cookie，粘贴到“配置 → 模型网站”中。"
+          "安装 Thingport Grab，在已登录状态下从 MakerWorld 页面导入一次：它会为你连接 MakerWorld。",
+          "或手动操作：在浏览器开发者工具的应用（Application）→ Cookie → makerworld.com 中复制 token Cookie。",
+          "在“配置 → 模型网站”中右键点击 MakerWorld，选择“连接”并粘贴。"
         ]
       },
       "admin": {
-        "description": "模型，以及任何人的点赞。读取点赞无需登录；下载文件需要每个用户自己的登录信息。Thingport 导入其中的 STEP、STL、3MF 和 OBJ 文件，不导入各 CAD 软件的原生格式。"
+        "description": "Bambu Lab 的模型网站：导入时附带打印配置，并可同步合集。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 GrabCAD，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞。"
+        "notConnected": "在“配置 > 模型网站”中连接 MakerWorld，即可在这里看到你的合集。Thingport 通过它的 Cookie 知道你在那里是谁。"
       }
     },
     "meshy": {
@@ -7776,6 +7524,91 @@
         "notConnected": "在“配置 > 模型网站”中连接 Meshy，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你生成的模型和合集。"
       }
     },
+    "myminifactory": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 myminifactory.com 即可，它会为你连接账号。",
+          "或手动操作：登录 myminifactory.com，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → www.myminifactory.com 中，复制 PHPSESSID 的值，粘贴到下方。"
+        ],
+        "placeholder": "PHPSESSID 的值，或完整的 Cookie 请求头"
+      },
+      "status": {
+        "notConnected": "无需连接也能导入免费模型。连接账号后，可导入你购买的模型，以及需要登录的免费模型。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 myminifactory.com，或在“配置 → 模型网站”中重新连接 MyMiniFactory。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "MyMiniFactory：管理员尚未配置 API 密钥"
+      },
+      "about": {
+        "summary": "精选的免费和付费 3D 打印文件交易平台，以桌游微缩模型最为知名。模型上架前都经过审核。",
+        "signIn": "由管理员设置的 API 密钥；你自己的登录信息可加入你购买的模型。",
+        "grab": "你只需访问 myminifactory.com，它就会连接你的账号。",
+        "setup": [
+          "管理员在 myminifactory.com/settings/developer 创建一个应用，并将其 API 密钥保存到“管理 → 模型网站”中。",
+          "如需已购买的模型，请在装有 Thingport Grab 的浏览器中以登录状态打开 myminifactory.com，或在“配置 → 模型网站”中粘贴你的 PHPSESSID Cookie。"
+        ]
+      },
+      "admin": {
+        "description": "通过此 Thingport 实例的 API 密钥导入模型和公开合集；通过每个用户自己的 MyMiniFactory 账号导入已购买的模型。",
+        "keyStatus": {
+          "set": "已设置 API 密钥",
+          "missing": "未设置 API 密钥：设置之前无法从 MyMiniFactory 导入"
+        },
+        "key": {
+          "heading": "MyMiniFactory API 密钥",
+          "helpText": "在 myminifactory.com/settings/developer/application 创建一个应用，然后粘贴页面显示的 API 密钥。没有它也能下载免费模型，但读取模型信息和你的合集需要它。",
+          "statusConfigured": "当前已配置 API 密钥。",
+          "statusNotConfigured": "尚未配置 API 密钥，设置之前从 MyMiniFactory 导入都会失败。",
+          "tokenLabel": "API 密钥",
+          "tokenPlaceholder": "粘贴新密钥以替换当前密钥",
+          "tokenHelperConfigured": "出于安全考虑，当前密钥不会再次显示。留空即保留，粘贴新密钥则替换。",
+          "save": "保存",
+          "saving": "正在保存…",
+          "clear": "移除密钥",
+          "saved": "已保存。",
+          "cleared": "已移除 API 密钥。",
+          "failed": "保存 MyMiniFactory 设置失败。"
+        }
+      },
+      "sync": {
+        "notConnected": "此 Thingport 实例尚未连接 MyMiniFactory。管理员可以在“配置 > 模型网站”中连接。",
+        "usernameHint": "Thingport 会列出你在 MyMiniFactory 上的公开合集。只需提供一次用户名。",
+        "usernamePlaceholder": "用户名或个人主页链接",
+        "showing": "正在显示 @{{user}} 的公开合集。",
+        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 MyMiniFactory 合集。已设置的同步会保留其中的模型。"
+      }
+    },
+    "nexprint": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 nexprint.com 即可。它会连接你的账号，并在你访问时保持连接。",
+          "或手动操作：登录 nexprint.com，打开浏览器的开发者工具（F12），然后刷新页面。",
+          "在网络（Network）中，任选一个发往 nexprint.com/gateway 的请求，复制它的 Authorization 请求头（或 auth_token Cookie），粘贴到下方。"
+        ],
+        "placeholder": "auth_token Cookie，或 Authorization 请求头"
+      },
+      "status": {
+        "notConnected": "NexPrint 只向已登录用户提供文件。连接账号后即可导入其模型。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 nexprint.com，或在“配置 → 模型网站”中重新连接 NexPrint。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "NexPrint：请在“配置 → 模型网站”中连接你的账号"
+      },
+      "about": {
+        "summary": "Elegoo 的开放模型平台，于 2025 年上线。它将 Elegoo 自己的模型库与社区设计结合在一起，并支持 Elegoo Slicer 和 OrcaSlicer。",
+        "signIn": "你自己的登录信息，网站会在你使用时为其续期。",
+        "grab": "你访问 nexprint.com 时，它会发送续期后的登录信息。",
+        "setup": [
+          "安装 Thingport Grab，在 NexPrint 上启用它，然后在已登录状态下打开 nexprint.com。",
+          "手动操作：复制一个 nexprint.com/gateway 请求的 Authorization 请求头，粘贴到“配置 → 模型网站”中。"
+        ]
+      },
+      "admin": {
+        "description": "通过每个用户自己的 NexPrint 账号，导入模型及其打印配置，以及合集。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 NexPrint，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的合集。"
+      }
+    },
     "owlcad": {
       "status": {
         "alwaysConnected": "OwlCAD 默认已连接：无需账号或密钥。"
@@ -7794,6 +7627,37 @@
       },
       "sync": {
         "notConnected": "目前无法访问 OwlCAD。"
+      }
+    },
+    "pinshape": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 pinshape.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
+          "或手动操作：登录 pinshape.com 时勾选 Remember Me，让登录信息保持一年，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → pinshape.com 中，复制 remember_token 的值，粘贴到下方。也可以使用已登录的 pinshape.com 请求的 Cookie 请求头。"
+        ],
+        "placeholder": "remember_token Cookie，或已登录请求的 Cookie 请求头"
+      },
+      "status": {
+        "notConnected": "Pinshape 只向已登录用户提供文件。连接账号后即可导入其模型；读取合集和点赞则无需连接。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 pinshape.com，或在“配置 → 模型网站”中重新连接 Pinshape。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "Pinshape：请在“配置 → 模型网站”中连接你的账号"
+      },
+      "about": {
+        "summary": "运营多年的社区模型网站，现由 MatterHackers 运营：提供免费模型，以及任何人都可以关注的合集。",
+        "signIn": "你自己的登录信息，用于下载文件；读取合集和点赞则无需登录。",
+        "grab": "你访问 pinshape.com 时，它会发送你的登录信息。",
+        "setup": [
+          "安装 Thingport Grab，在 Pinshape 上启用它，然后在已登录状态下打开 pinshape.com。",
+          "手动操作：从已登录的 pinshape.com 标签页复制 remember_token Cookie，粘贴到“配置 → 模型网站”中。"
+        ]
+      },
+      "admin": {
+        "description": "模型，以及任何人的合集和点赞。读取列表无需登录；下载文件需要每个用户自己的登录信息。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 Pinshape，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
       }
     },
     "pixup3d": {
@@ -7833,35 +7697,191 @@
         }
       }
     },
-    "fab365": {
-      "connect": {
-        "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 fab365.net 即可。它会连接你的账号，并在你在该网站的登录信息变化时发送新的登录信息。",
-          "或手动操作：登录 fab365.net，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ 本地存储（Local storage）→ fab365.net 中，复制 accessToken 和 refreshToken 的值，粘贴到下方，每个值单独一行，写在其名称之后（accessToken: … 和 refreshToken: …）。有了 refreshToken，Thingport 会自己为登录信息续期；只有 accessToken 的话，约 100 分钟后就会失效，需要重新粘贴。"
-        ],
-        "placeholder": "accessToken: … 和 refreshToken: …，各占一行"
-      },
+    "printables": {
       "status": {
-        "notConnected": "Fab365 只向已登录会员提供文件，免费模型也不例外。连接账号后，即可导入你拥有的模型并查看你的收藏。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 fab365.net，或在“配置 → 模型网站”中重新连接 Fab365。",
-        "expiredStatus": "登录信息已过期",
-        "disabledReason": "Fab365：请在“配置 → 模型网站”中连接你的账号"
+        "alwaysConnected": "Printables 默认已连接：无需账号或密钥。"
       },
       "about": {
-        "summary": "韩国的模型交易平台，以精心设计的打印作品著称——SpaceX 火箭、可折叠机器人、星球大战飞船——大多数无需支撑即可打印。",
-        "signIn": "你自己的登录信息，用于下载文件和读取你的收藏；读取其模型页面则无需登录。",
-        "grab": "你访问 fab365.net 时，它会发送你的登录信息，让 Thingport 可以下载文件并读取你的收藏。",
+        "summary": "Prusa Research 的免费模型库，前身为 PrusaPrinters，设有比赛和 Prusameters 奖励。其文件适用于任何打印机。",
+        "signIn": "无需连接。",
+        "grab": "仅在获取你的私有合集和点赞时需要，因为 Printables 只向你本人显示它们。",
         "setup": [
-          "安装 Thingport Grab，在 Fab365 上启用它，然后在已登录状态下打开 fab365.net。",
-          "手动操作：从已登录的 fab365.net 标签页的本地存储中复制 accessToken 和 refreshToken 的值，粘贴到“配置 → 模型网站”中，每个值单独一行，写在其名称之后。"
+          "无需设置：粘贴 Printables 链接，或用 Thingport Grab 从其页面导入。",
+          "如需私有合集和点赞，请在装有 Thingport Grab 的浏览器中以登录状态访问 Printables。"
         ]
       },
       "admin": {
-        "description": "模型和你的收藏。读取模型页面无需登录；下载文件需要每个用户自己的登录信息。免费模型和你拥有的模型会被导入；你尚未拥有的付费模型或兑换券模型，需要你先在 Fab365 上购买或兑换。"
+        "description": "Prusa 的模型网站：可导入模型，并同步公开和私有合集。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 Fab365，或在装有 Thingport Grab 的浏览器中以登录状态访问它，即可在这里看到你的收藏。"
+        "notConnected": "目前无法访问 Printables。",
+        "usernameHint": "Thingport 会列出你在 Printables 上的公开合集。只需提供一次用户名。",
+        "usernamePlaceholder": "@用户名或个人主页链接",
+        "showing": "正在显示 @{{user}} 的合集。",
+        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 Printables 合集，Thingport Grab 也不再发送你的私有合集和点赞。已设置的同步会保留其中的模型；私有合集和点赞的同步将暂停，直到你再次提供用户名。",
+        "showingHelp": "Thingport Grab 发现你已登录 Printables 后，就会加入私有合集和点赞，因为 Printables 只向你本人显示它们。"
+      }
+    },
+    "qidimaker": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 www.qidimaker.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
+          "或手动操作：登录 www.qidimaker.com，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → https://www.qidimaker.com 中，复制 token Cookie 的值，粘贴到下方。"
+        ],
+        "placeholder": "token Cookie 的值"
+      },
+      "status": {
+        "notConnected": "连接账号后即可读取你在 QIDI Maker 上的点赞和私有合集。无需连接也能导入其模型和任何人的公开合集。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 www.qidimaker.com，或在“配置 → 模型网站”中重新连接 QIDI Maker。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "QIDI Maker：请在“配置 → 模型网站”中连接你的账号"
+      },
+      "about": {
+        "summary": "QIDI Tech 为其 X-Plus、X-Max 和 Q 系列打印机打造的模型社区，提供在 QIDI Studio 中制作的打印配置。",
+        "signIn": "导入无需登录；登录后可加入你自己的合集和点赞。",
+        "grab": "你访问 www.qidimaker.com 时，它会发送你的登录信息。",
+        "setup": [
+          "导入任意模型链接，无需登录。",
+          "如需你自己的合集和点赞：安装 Thingport Grab，在 QIDI Maker 上启用它，然后在已登录状态下打开 www.qidimaker.com。"
+        ]
+      },
+      "admin": {
+        "description": "模型及其打印配置、合集（每个用户自己的合集和任何人的公开合集），以及每个用户的点赞。导入模型和公开合集无需登录；点赞和私有合集需要用户自己的登录信息。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 QIDI Maker，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的合集和点赞。"
+      }
+    },
+    "snapmaker": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 space.snapmaker.com 即可。它会连接你的账号并持续更新登录信息，因为 Snapmaker 的登录信息只能保持一天。",
+          "或手动操作：登录 space.snapmaker.com，然后打开浏览器的开发者工具（F12）。",
+          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → space.snapmaker.com 中，复制 login_access_token 的值，粘贴到下方。手动粘贴的登录信息只能保持一天。"
+        ],
+        "placeholder": "login_access_token 的值，或完整的 Cookie 请求头",
+        "cn": {
+          "steps": [
+            "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 space.snapmaker.cn 即可。它会连接你的账号并持续更新登录信息，因为 Snapmaker 的登录信息只能保持一天。",
+            "如果你在 Grab 支持中国站之前就已允许它访问 Snapmaker Space，还需在浏览器的扩展设置（网站访问权限）中允许它访问 space.snapmaker.cn 和 id.snapmaker.cn。",
+            "或手动操作：登录 space.snapmaker.cn，然后打开浏览器的开发者工具（F12）。",
+            "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → space.snapmaker.cn 中，复制 login_access_token 的值，粘贴到下方。手动粘贴的登录信息只能保持一天。"
+          ],
+          "placeholder": "login_access_token 的值，或完整的 Cookie 请求头"
+        }
+      },
+      "status": {
+        "notConnected": "Snapmaker 只向已登录用户提供文件。连接账号后，即可导入其模型以及你的点赞和书签。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中访问 space.snapmaker.com，或在“配置 → 模型网站”中重新连接 Snapmaker Space。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "Snapmaker Space：请在“配置 → 模型网站”中连接你的账号",
+        "cn": {
+          "expired": "中国站的登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 space.snapmaker.cn，或在“配置 → 模型网站”中重新连接 Snapmaker Space 中国站。",
+          "expiredStatus": "中国站的登录信息已过期"
+        }
+      },
+      "about": {
+        "summary": "Snapmaker 的模型平台，围绕其 U1 打印机打造。精选模型都经过试打，并附带为多色打印调校的配置。",
+        "signIn": "你自己的登录信息，有效期一天。",
+        "grab": "唯一能续期登录信息的方式。没有它，你每天都得粘贴新的登录信息。",
+        "setup": [
+          "安装 Thingport Grab，在 Snapmaker Space 上启用它，然后在已登录状态下打开 space.snapmaker.com（中国站账号请打开 space.snapmaker.cn）。",
+          "之后只要浏览器开着，Grab 就会持续更新登录信息。",
+          "手动操作：在“配置 → 模型网站”中粘贴 login_access_token Cookie，有效期一天。"
+        ]
+      },
+      "admin": {
+        "description": "通过每个用户自己的 Snapmaker 账号，导入模型及其打印配置，以及每个用户的点赞和书签。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 Snapmaker Space，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和书签。"
+      }
+    },
+    "thangs": {
+      "connect": {
+        "steps": [
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 thangs.com 即可。它会连接你的账号，Thingport 会让连接保持约一年。",
+          "或手动操作：登录 thangs.com，打开浏览器的开发者工具（F12），然后刷新页面。",
+          "在网络（Network）中，任选一个发往 thangs.com/api 的请求，复制它的 Cookie 请求头（其中包含两个令牌），粘贴到下方。"
+        ],
+        "placeholder": "accessToken 或 refreshToken Cookie，或完整的 Cookie 请求头"
+      },
+      "status": {
+        "notConnected": "Thangs 只向已登录用户提供文件。连接账号后即可导入其模型。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 thangs.com，或在“配置 → 模型网站”中重新连接 Thangs。",
+        "expiredStatus": "登录信息已过期",
+        "disabledReason": "Thangs：请在“配置 → 模型网站”中连接你的账号"
+      },
+      "about": {
+        "summary": "Physna 推出的 3D 模型搜索引擎，既能按名称也能按形状查找模型，还设有交易市场和设计者会员。",
+        "signIn": "你自己的登录信息；Thingport 会为其续期约一年。",
+        "grab": "访问一次 thangs.com 即可连接你的账号。",
+        "setup": [
+          "安装 Thingport Grab，在 Thangs 上启用它，然后在已登录状态下打开 thangs.com。",
+          "手动操作：复制一个 thangs.com/api 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。",
+          "免费账号每天只能下载有限数量的模型。"
+        ]
+      },
+      "admin": {
+        "description": "通过每个用户自己的 Thangs 账号，导入免费和已购买的模型、点赞和合集。"
+      },
+      "sync": {
+        "notConnected": "在“配置 > 模型网站”中连接 Thangs，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的点赞和合集。"
+      }
+    },
+    "thingiverse": {
+      "connect": {
+        "steps": [
+          "登录 thingiverse.com，然后打开 thingiverse.com/apps/create。",
+          "创建任意类型的应用，例如“Desktop app”。",
+          "复制页面显示的 App Token，粘贴到下方。"
+        ],
+        "placeholder": "粘贴 App Token",
+        "shared": "此令牌由此 Thingport 实例上的所有人共用。"
+      },
+      "status": {
+        "adminOnly": "只有此 Thingport 实例的管理员可以进行设置。",
+        "disabledReason": "Thingiverse：管理员尚未配置 API 密钥"
+      },
+      "about": {
+        "summary": "历史最悠久、规模最大的用户自制 3D 打印设计库之一，大多数作品免费且采用开放许可协议。",
+        "signIn": "由管理员设置一个所有人共用的 App Token。",
+        "grab": "方便从 Thingiverse 的页面导入，但并非必需。",
+        "setup": [
+          "登录 thingiverse.com，然后打开 thingiverse.com/apps/create。",
+          "创建一个无需重定向 URL 的应用类型（例如 Desktop app），并复制其 App Token。",
+          "由管理员将其粘贴到“配置 → 模型网站 → Thingiverse”或“管理 → 模型网站”中。"
+        ]
+      },
+      "admin": {
+        "description": "通过此 Thingport 实例的 App Token 导入模型、合集和已点赞的模型。",
+        "keyStatus": {
+          "set": "已设置 App Token",
+          "missing": "未设置 App Token：设置之前无法从 Thingiverse 导入"
+        },
+        "key": {
+          "heading": "Thingiverse App Token",
+          "helpText": "在 thingiverse.com/apps/create 创建一个应用（任意类型，例如“Desktop”），然后粘贴页面显示的 App Token。",
+          "statusConfigured": "当前已配置 App Token。",
+          "statusNotConfigured": "尚未配置 App Token，设置之前从 Thingiverse 导入都会失败。",
+          "tokenLabel": "App Token",
+          "tokenPlaceholder": "粘贴新令牌以替换当前令牌",
+          "tokenHelperConfigured": "出于安全考虑，当前令牌不会再次显示。留空即保留，粘贴新令牌则替换。",
+          "save": "保存",
+          "saving": "正在保存…",
+          "clear": "移除令牌",
+          "saved": "已保存。",
+          "cleared": "已移除 App Token。",
+          "failed": "保存 Thingiverse 设置失败。"
+        }
+      },
+      "sync": {
+        "notConnected": "此 Thingport 实例尚未连接 Thingiverse。管理员可以在“配置 > 模型网站”中连接。",
+        "usernameHint": "Thingport 会列出你在 Thingiverse 上的公开合集。只需提供一次用户名。",
+        "usernamePlaceholder": "用户名或个人主页链接",
+        "showing": "正在显示 @{{user}} 的公开合集。",
+        "forgetMessage": "在你再次提供用户名之前，Thingport 将不再列出你的 Thingiverse 合集。已设置的同步会保留其中的模型。"
       }
     },
     "threedexport": {
@@ -7895,35 +7915,35 @@
         "notConnected": "在“配置 > 模型网站”中连接 3DExport，或在装有 Thingport Grab 的浏览器中以登录状态访问它，即可在这里看到你的合集。"
       }
     },
-    "qidimaker": {
+    "toymakr3d": {
       "connect": {
         "steps": [
-          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 www.qidimaker.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
-          "或手动操作：登录 www.qidimaker.com，然后打开浏览器的开发者工具（F12）。",
-          "在 Chrome、Edge 的应用（Application）或 Firefox 的存储（Storage）→ Cookie → https://www.qidimaker.com 中，复制 token Cookie 的值，粘贴到下方。"
+          "最简单的方法：装好 Thingport Grab 后，在已登录状态下打开 toymakr3d.com 即可。它会连接你的账号，并在你每次重新登录该网站时发送新的登录信息。",
+          "或手动操作：登录 toymakr3d.com，然后打开浏览器的开发者工具（F12）。",
+          "切换到网络（Network）标签页，刷新页面，点击任意一个 toymakr3d.com 请求，复制它的 Cookie 请求头，然后粘贴到下方。"
         ],
-        "placeholder": "token Cookie 的值"
+        "placeholder": "已登录的 toymakr3d.com 请求的 Cookie 请求头"
       },
       "status": {
-        "notConnected": "连接账号后即可读取你在 QIDI Maker 上的点赞和私有合集。无需连接也能导入其模型和任何人的公开合集。",
-        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 www.qidimaker.com，或在“配置 → 模型网站”中重新连接 QIDI Maker。",
+        "notConnected": "Toymakr3D 只向已登录用户提供文件，免费模型也不例外。连接账号后，即可导入这些模型并读取你点赞的商品。",
+        "expired": "登录信息已过期。请在装有 Thingport Grab 的浏览器中登录 toymakr3d.com，或在“配置 → 模型网站”中重新连接 Toymakr3D。",
         "expiredStatus": "登录信息已过期",
-        "disabledReason": "QIDI Maker：请在“配置 → 模型网站”中连接你的账号"
+        "disabledReason": "Toymakr3D：请在“配置 → 模型网站”中连接你的账号"
       },
       "about": {
-        "summary": "QIDI Tech 为其 X-Plus、X-Max 和 Q 系列打印机打造的模型社区，提供在 QIDI Studio 中制作的打印配置。",
-        "signIn": "导入无需登录；登录后可加入你自己的合集和点赞。",
-        "grab": "你访问 www.qidimaker.com 时，它会发送你的登录信息。",
+        "summary": "由一位设计者独立运营的网站，提供可动机器人和机甲模型，大多免费：变形金刚、Megazord、高达之类。",
+        "signIn": "你自己的登录信息，用于下载文件和读取你的点赞。",
+        "grab": "你访问 toymakr3d.com 时，它会发送你的登录信息。",
         "setup": [
-          "导入任意模型链接，无需登录。",
-          "如需你自己的合集和点赞：安装 Thingport Grab，在 QIDI Maker 上启用它，然后在已登录状态下打开 www.qidimaker.com。"
+          "安装 Thingport Grab，在 Toymakr3D 上启用它，然后在已登录状态下打开 toymakr3d.com。",
+          "手动操作：复制已登录的 toymakr3d.com 请求的 Cookie 请求头，粘贴到“配置 → 模型网站”中。"
         ]
       },
       "admin": {
-        "description": "模型及其打印配置、合集（每个用户自己的合集和任何人的公开合集），以及每个用户的点赞。导入模型和公开合集无需登录；点赞和私有合集需要用户自己的登录信息。"
+        "description": "模型及每个用户点赞的商品。两者都需要用户自己的登录信息；只有模型页面无需登录即可读取。"
       },
       "sync": {
-        "notConnected": "在“配置 > 模型网站”中连接 QIDI Maker，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你的合集和点赞。"
+        "notConnected": "在“配置 > 模型网站”中连接 Toymakr3D，或在装有 Thingport Grab 的浏览器中访问它，即可在这里看到你点赞的商品。"
       }
     },
     "voxelshare": {
