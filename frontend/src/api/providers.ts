@@ -9,7 +9,13 @@ export type SlotName = AuthSlot["slot"];
 export type SlotState = { status: ConnectionStatus; account: string | null };
 
 /** Whether an admin left a provider on, and how the user is connected to it, by the slots its manifest lists. */
-export type ProviderState = { id: ProviderId; enabled: boolean; slots: Partial<Record<SlotName, SlotState>> };
+export type ProviderState = {
+  id: ProviderId;
+  enabled: boolean;
+  slots: Partial<Record<SlotName, SlotState>>;
+  /** A dynamic-hosts provider's server-approved instances (forgejo's THINGPORT_FORGEJO_HOSTS), empty otherwise. */
+  extraHosts?: string[];
+};
 
 /** The server looked at a credential and turned it down, rather than failing to answer. */
 export class ConnectionRefusedError extends Error {}

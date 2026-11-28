@@ -40,7 +40,8 @@ export default {
     browse: "https://codeberg.org/explore/repos",
   },
   errorCodes: {},
-  // Grab has nothing to do for it: the host list is dynamic (self-hosted), so no origins can be requested, and
-  // every import works server-side anyway.
-  extension: { site: "optional", origins: [] },
+  // Grab can import on Codeberg's pages (its origin is a fixed pattern); self-hosted instances stay outside Grab:
+  // the host list is dynamic (THINGPORT_FORGEJO_HOSTS), so no origins for them can be requested — but every import
+  // works server-side regardless, Grab or not.
+  extension: { site: "optional", origins: ["*://codeberg.org/*", "*://*.codeberg.org/*"] },
 } as const satisfies ProviderManifest;

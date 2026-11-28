@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { type ProviderState, providersApi } from "../api/providers";
 import type { ImportProvider, ProviderSetting } from "../api/settings";
 import { PROVIDER_IDS } from "../providers/index.generated";
+import { setForgejoRuntimeHosts } from "../providers/forgejo/urls.generated";
 
 // Asked once and shared, as every Add menu and sync dialog needs it; a change to one refreshes everyone's.
 let cached: Promise<ProviderState[]> | null = null;
@@ -11,13 +12,16 @@ const listeners = new Set<(providers: ProviderState[]) => void>();
 function publish(providers: ProviderState[]): void {
   latest = providers;
   cached = Promise.resolve(providers);
+  // The shared link parser can't read the server's env in a browser; the approved self-hosted forges it must
+  // recognize came along in the response instead.
+  setForgejoRuntimeHosts(providers.find((p) => p.id === "forgejo")?.extraHosts ?? []);
   for (const listener of listeners) listener(providers);
 }
 
 function load(): Promise<ProviderState[]> {
   cached ??= providersApi.list().then(
     (providers) => {
-      latest = providers;
+      publish(providers);
       return providers;
     },
     (error: unknown) => {

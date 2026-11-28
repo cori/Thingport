@@ -84,7 +84,7 @@ function listKindOf(provider: string, url: string): Expected["listKind"] {
 
 describe("provider URL corpus (backend)", () => {
   it("contains every provider and both positive and negative cases", () => {
-    expect(cases).toHaveLength(214);
+    expect(cases).toHaveLength(215);
     expect(new Set(cases.map((item) => item.expect.provider).filter(Boolean)).size).toBe(24);
   });
 

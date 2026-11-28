@@ -9,12 +9,15 @@
 import { IMPORT_BROWSER_USER_AGENT, IMPORT_TIMEOUT_SECONDS } from "../../config";
 import { emptyImportedPageMetadata, type ImportedPageMetadata } from "../../services/importResolvers";
 import type { ResolvedModel } from "../types";
-import { forgejoRefIsSha, isForgejoHost, parseForgejoExternalId, type ForgejoExternalId } from "./urls.generated";
+import { isForgejoHost, parseForgejoExternalId, type ForgejoExternalId } from "./urls.generated";
 
 const API_TIMEOUT_MS = IMPORT_TIMEOUT_SECONDS * 1000;
-// A repo walked deeper or wider than this is a source tree, not a model's page; stop before paying for one.
+// A repo walked deeper or wider than these is a source tree, not a model's page; stop before paying for one. The
+// request count guards the traversal itself: a wide tree of near-empty dirs would otherwise hang an import worker
+// on request after request while barely growing the file list.
 const MAX_LIST_DEPTH = 3;
 const MAX_LISTED_FILES = 200;
+const MAX_LIST_REQUESTS = 60;
 
 export type ForgejoFile = { path: string; name: string; downloadUrl: string; folder: string };
 
@@ -43,19 +46,23 @@ async function fetchJson(url: string): Promise<unknown | null> {
       signal: controller.signal,
     });
   } catch {
+    clearTimeout(timeout);
     return null;
+  }
+  // The timer only dies here: it must keep guarding the body, or a forge that headers then stalls hangs the import.
+  try {
+    if (res.status === 429) {
+      const { HttpError } = await import("../../utils/fileUtils");
+      throw new HttpError(429, "The forge rate-limited this request. Wait a bit and try again.");
+    }
+    if (!res.ok) return null;
+    try {
+      return await res.json();
+    } catch {
+      return null;
+    }
   } finally {
     clearTimeout(timeout);
-  }
-  if (res.status === 429) {
-    const { HttpError } = await import("../../utils/fileUtils");
-    throw new HttpError(429, "The forge rate-limited this request. Wait a bit and try again.");
-  }
-  if (!res.ok) return null;
-  try {
-    return await res.json();
-  } catch {
-    return null;
   }
 }
 
@@ -71,7 +78,7 @@ function encodePath(path: string): string {
 function rawUrl(id: ForgejoExternalId, ref: string, path: string): string {
   return (
     `https://${id.host}/${encodeURIComponent(id.owner)}/${encodeURIComponent(id.repo)}` +
-    `/raw/${forgejoRefIsSha(ref) ? "commit" : "branch"}/${encodeURIComponent(ref)}/${encodePath(path)}`
+    `/raw/${id.refKind ?? "branch"}/${encodeURIComponent(ref)}/${encodePath(path)}`
   );
 }
 
@@ -101,7 +108,9 @@ function folderBelow(root: string, filePath: string): string {
 }
 
 /** Every file under a directory of the repo, recursively; the listing itself, so downloads follow with
- *  kit.downloadFile and the pipeline's own file rules decide what each becomes (a plate, a generator script). */
+ *  kit.downloadFile and the pipeline's own file rules decide what each becomes (a plate, a generator script).
+ *  `budget` counts requests shared by the whole traversal: exhausted, the rest of the tree just stays unlisted
+ *  (the import goes on with what it has — a partial listing beats a stuck worker). */
 async function listFiles(
   id: ForgejoExternalId,
   ref: string,
@@ -109,17 +118,19 @@ async function listFiles(
   dirPath: string,
   depth: number,
   out: ForgejoFile[],
+  budget: { left: number },
 ): Promise<void> {
-  if (depth > MAX_LIST_DEPTH || out.length >= MAX_LISTED_FILES) return;
+  if (depth > MAX_LIST_DEPTH || out.length >= MAX_LISTED_FILES || budget.left <= 0) return;
+  budget.left--;
   const json = await fetchJson(
     `${apiBase(id.host)}/repos/${encodeURIComponent(id.owner)}/${encodeURIComponent(id.repo)}` +
       `/contents/${encodePath(dirPath)}?ref=${encodeURIComponent(ref)}`,
   );
   for (const entry of entriesOf(json)) {
-    if (out.length >= MAX_LISTED_FILES) return;
+    if (out.length >= MAX_LISTED_FILES || budget.left <= 0) return;
     if (entry.type === "dir") {
       if (entry.name === ".git") continue;
-      await listFiles(id, ref, rootPath, entry.path, depth + 1, out);
+      await listFiles(id, ref, rootPath, entry.path, depth + 1, out, budget);
       continue;
     }
     if (entry.type !== "file") continue;
@@ -146,8 +157,9 @@ export async function resolveForgejoModel(externalId: string): Promise<ForgejoMo
   const ref = id.ref ?? text(repo.default_branch) ?? "main";
 
   const files: ForgejoFile[] = [];
+  const budget = { left: MAX_LIST_REQUESTS };
   if (!id.path) {
-    await listFiles(id, ref, "", "", 0, files);
+    await listFiles(id, ref, "", "", 0, files, budget);
   } else {
     // A scoped link: one file, or a directory's contents.
     const json = await fetchJson(
@@ -163,7 +175,7 @@ export async function resolveForgejoModel(externalId: string): Promise<ForgejoMo
         folder: "",
       });
     } else if (Array.isArray(json)) {
-      await listFiles(id, ref, id.path, id.path, 0, files);
+      await listFiles(id, ref, id.path, id.path, 0, files, budget);
     } else {
       return null; // the path isn't there at that ref
     }
@@ -178,7 +190,9 @@ export async function resolveForgejoModel(externalId: string): Promise<ForgejoMo
     creator: ownerLogin,
     author: {
       provider: "forgejo",
-      externalId: ownerLogin,
+      // The host is the identity's half: logins are unique per instance only, so plain `alice` on two forges
+      // must not import into one author. The display handle keeps just the login.
+      externalId: `${id.host}/${ownerLogin}`,
       name: text(owner.full_name) ?? ownerLogin,
       handle: ownerLogin,
       bio: null,

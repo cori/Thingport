@@ -11,4 +11,6 @@ export default {
     text: "Thingport knows Codeberg out of the box; point THINGPORT_FORGEJO_HOSTS at your self-hosted Forgejo (comma-separated hosts) and its repos import by link like any other site.",
   },
   signIn: "None (public repos)",
+  // Reachability note: self-hosted instances are those the server can resolve publicly — the shared download path
+  // refuses private/loopback destinations, so a LAN-only forge can be listed but its files never download.
 } satisfies ProviderDocs;
